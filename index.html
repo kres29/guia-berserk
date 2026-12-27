@@ -6,41 +6,40 @@
   <title>Maximum Berserk — Guía Interactiva y Notas</title>
   <style>
     :root {
-      --bg: #121110;
-      --surface: #1b1918;
-      --surface-alt: #262220;
-      --text: #eae2d6;
-      --muted: #9e9386;
-      --accent: #a62626;
-      --accent-soft: #2e1919;
-      --border: #332e2b;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-      --radius: 10px;
+      --bg: #0f0e0d;
+      --surface: #171514;
+      --surface-alt: #211e1c;
+      --text: #e7dfd3;
+      --muted: #9a8f82;
+      --accent: #9b2924;
+      --accent-soft: #261817;
+      --border: #2e2926;
+      --radius: 8px;
+      --nav-h: 60px;
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 3rem;
+      line-height: 1.58;
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 1.5rem);
+      -webkit-font-smoothing: antialiased;
     }
 
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 1.2rem 1rem 1rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: var(--shadow);
+      padding: 1rem 1rem 0.9rem;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -49,97 +48,96 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
+      gap: 0.4rem 0.8rem;
+      margin-bottom: 0.7rem;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.38rem;
+      font-size: 1.24rem;
+      font-weight: 600;
       color: var(--text);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    h1 span { color: var(--accent); }
+    h1 span { color: var(--accent); font-weight: 700; }
 
     .subtitle {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.82rem;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.55rem;
       align-items: center;
     }
 
     .vol-selector {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.35rem;
+      gap: 0.3rem;
       align-items: center;
     }
 
     .vol-label {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
     }
 
     select#volSelect, .input-field {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius);
       padding: 0.42rem 0.65rem;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     select#volSelect {
-      border-color: var(--accent);
-      font-weight: 600;
+      border-color: #4a3533;
+      font-weight: 500;
       cursor: pointer;
+      max-width: 100%;
     }
 
     .input-field:focus, #searchInput:focus {
-      outline: 2px solid var(--accent-soft);
+      outline: none;
       border-color: var(--accent);
     }
 
     .vol-nav-btn, .action-btn {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--surface-alt);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.4rem 0.75rem;
-      font-size: 0.82rem;
-      font-weight: 600;
+      border-radius: var(--radius);
+      padding: 0.4rem 0.72rem;
+      font-size: 0.8rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .vol-nav-btn:hover:not(:disabled), .action-btn:hover {
-      border-color: var(--accent);
-      color: #fff;
+      border-color: #6b4e4c;
     }
 
     .action-btn.primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: #f7f2ea;
     }
 
-    .action-btn.danger {
-      color: #e07a7a;
-    }
+    .action-btn.danger { color: #d4827d; }
 
     .vol-nav-btn:disabled {
       opacity: 0.35;
@@ -147,106 +145,161 @@
     }
 
     .search-wrap {
-      flex: 1;
-      min-width: 210px;
+      flex: 1 1 200px;
+      min-width: 180px;
     }
 
     #searchInput {
       width: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding: 0.44rem 0.75rem;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius);
       background: var(--bg);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
+    /* Bottom nav bar on mobile; clean top bar on desktop */
     .tabs {
-      display: flex;
-      gap: 0.5rem;
-      margin: 1.2rem auto 1rem;
-      padding: 0 1rem;
-      max-width: 980px;
-      flex-wrap: wrap;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: rgba(23, 21, 20, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom, 0px));
+      gap: 0.15rem;
     }
 
     .tab-btn {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      border: 0;
+      background: transparent;
       color: var(--muted);
-      padding: 0.46rem 0.95rem;
-      border-radius: 999px;
+      padding: 0.42rem 0.2rem;
+      border-radius: 6px;
       cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.18rem;
+      font-size: 0.66rem;
+      font-weight: 500;
+      line-height: 1.1;
+      min-height: 46px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .tab-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      flex-shrink: 0;
     }
 
     .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    .tab-btn.active svg { stroke: #d86b65; }
+
+    @media (min-width: 780px) {
+      body { padding-bottom: 3rem; }
+      .tabs {
+        position: static;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: transparent;
+        border-top: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin: 1.1rem auto 0.9rem;
+        padding: 0 1rem;
+        max-width: 960px;
+      }
+      .tab-btn {
+        flex-direction: row;
+        gap: 0.42rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 0.44rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        min-height: auto;
+      }
+      .tab-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #f7f2ea;
+      }
+      .tab-btn.active svg { stroke: #f7f2ea; }
     }
 
     main {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 0 1rem;
+      padding: 0.95rem 1rem 0;
     }
-
 
     .group-bar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 0.7rem 0.95rem;
-      margin-bottom: 0.9rem;
-      box-shadow: var(--shadow);
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.8rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.65rem;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      gap: 0.55rem;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
     .group-title {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.7rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       color: var(--muted);
-      margin-right: 0.2rem;
     }
+
     .reader-pill {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.25rem 0.45rem 0.25rem 0.75rem;
-      font-size: 0.82rem;
+      padding: 0.2rem 0.4rem 0.2rem 0.7rem;
+      font-size: 0.8rem;
     }
+
     .reader-pill.active-reader {
-      border-color: var(--accent);
+      border-color: #6b3532;
       background: var(--accent-soft);
     }
-    .reader-name {
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-    }
-    .reader-name:hover {
-      color: #e07a7a;
-      text-decoration: underline;
-    }
+
+    .reader-name { font-weight: 600; color: var(--text); cursor: pointer; }
+    .reader-name:hover { text-decoration: underline; }
+
     .reader-vol {
-      font-weight: 700;
-      color: #f0a8a8;
-      min-width: 2.1rem;
+      font-weight: 600;
+      color: #dfb0ac;
+      min-width: 2rem;
       text-align: center;
+      font-variant-numeric: tabular-nums;
     }
+
     .reader-step {
       background: var(--bg);
       color: var(--text);
@@ -254,9 +307,7 @@
       border-radius: 50%;
       width: 22px;
       height: 22px;
-      line-height: 1;
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.82rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -265,73 +316,69 @@
 
     .sync-btn {
       margin-left: auto;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: transparent;
       color: var(--muted);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius);
       padding: 0.28rem 0.6rem;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.75rem;
       cursor: pointer;
     }
-    .sync-btn:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .reader-step:hover {
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .sync-btn:hover { color: var(--text); border-color: #5b524c; }
 
     .status-banner {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      padding: 0.7rem 0.95rem;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.86rem;
-      margin-bottom: 1.2rem;
-      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 0.9rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.84rem;
+      margin-bottom: 1.05rem;
+      color: var(--muted);
     }
+
+    .status-banner strong { color: var(--text); font-weight: 600; }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 0.85rem;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1rem;
-      box-shadow: var(--shadow);
+      padding: 0.95rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.38rem;
     }
-
 
     .card-top {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.72rem;
       align-items: center;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.15rem;
     }
+
     .portrait {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--accent);
-      background: #fff;
+      border: 1.5px solid #593331;
+      background: #f2ece2;
       flex-shrink: 0;
     }
+
     .portrait-placeholder {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       border: 1px dashed var(--border);
       background: var(--surface-alt);
@@ -339,195 +386,121 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: Georgia, serif;
-      font-size: 1.4rem;
-      font-weight: 700;
+      font-size: 1.3rem;
       flex-shrink: 0;
     }
-    .card-title-group {
-      flex: 1;
-      min-width: 0;
-    }
 
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
+    .card-title-group { flex: 1; min-width: 0; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.45rem; }
+    .card h3 { margin: 0; font-size: 1.02rem; font-weight: 600; color: var(--text); }
 
-    .card h3 {
-      margin: 0;
-      font-size: 1.04rem;
-      color: var(--text);
-    }
-
-
-    .author-badge {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.18rem 0.5rem;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: #f0a8a8;
-      border: 1px solid #592b2b;
-      white-space: nowrap;
-    }
-
-    .badge {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.18rem 0.45rem;
-      border-radius: 6px;
-      background: var(--surface-alt);
-      color: var(--muted);
+    .author-badge, .badge {
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.69rem;
+      font-weight: 500;
+      padding: 0.16rem 0.46rem;
+      border-radius: 5px;
       white-space: nowrap;
       border: 1px solid var(--border);
     }
 
+    .badge { background: var(--surface-alt); color: var(--muted); }
+    .author-badge { background: var(--accent-soft); color: #dfb0ac; border-color: #4a2927; }
+
     .faction-tag {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.68rem;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.67rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--muted);
     }
 
     .aliases {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.8rem;
-      color: #d66868;
-      font-weight: 600;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.78rem;
+      color: #c97a75;
     }
 
-    .card p {
-      margin: 0.15rem 0 0;
-      font-size: 0.92rem;
-      color: #dfd6c8;
-    }
+    .card p { margin: 0.1rem 0 0; font-size: 0.91rem; color: #d8cfc2; }
 
     .list-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1rem 1.15rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 0.85rem;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.75rem;
     }
 
-    .list-card h3 {
-      margin: 0 0 0.25rem;
-      font-size: 1.04rem;
-      color: #e07a7a;
-    }
+    .list-card h3 { margin: 0 0 0.25rem; font-size: 1.03rem; font-weight: 600; color: var(--text); }
 
     .list-meta {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.76rem;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.72rem;
       color: var(--muted);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
     }
 
-    /* Notes form */
     .note-form {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1rem 1.15rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1.2rem;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
-    .note-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.65rem;
-    }
-
-    .note-field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
+    .note-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.6rem; }
+    .note-field { display: flex; flex-direction: column; gap: 0.22rem; }
     .note-field label {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.75rem;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.73rem;
       color: var(--muted);
-      font-weight: 600;
     }
 
-    textarea.input-field {
-      resize: vertical;
-      min-height: 76px;
-      line-height: 1.45;
-    }
-
-    .note-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .note-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .note-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-    }
+    textarea.input-field { resize: vertical; min-height: 74px; line-height: 1.45; }
+    .note-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .note-actions { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .note-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.3rem; }
 
     .toast {
       position: fixed;
-      bottom: 1.2rem;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 0.75rem);
       left: 50%;
       transform: translateX(-50%);
       background: var(--accent);
-      color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.55rem 1.1rem;
+      color: #f7f2ea;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
       border-radius: 999px;
-      box-shadow: var(--shadow);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
       z-index: 200;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 780px) {
+      .toast { bottom: 1.25rem; }
     }
 
     .toast.show { opacity: 1; }
-
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 2rem 1rem;
-      font-style: italic;
-    }
+    .empty { text-align: center; color: var(--muted); padding: 2rem 1rem; font-style: italic; }
 
     footer {
-      max-width: 980px;
-      margin: 2.5rem auto 0;
+      max-width: 960px;
+      margin: 2.2rem auto 0;
       padding: 0 1rem;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.78rem;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.75rem;
       color: var(--muted);
       text-align: center;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -552,12 +525,27 @@
     </div>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="characters">Quién es quién</button>
-    <button class="tab-btn" data-tab="summaries">Resúmenes</button>
-    <button class="tab-btn" data-tab="arcs">Tramas y arcos</button>
-    <button class="tab-btn" data-tab="moments">Mejores momentos</button>
-    <button class="tab-btn" data-tab="notes">Mis notas y viñetas</button>
+  <nav class="tabs" role="tablist" aria-label="Secciones de la guía">
+    <button class="tab-btn active" data-tab="characters" role="tab">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      <span>Personajes</span>
+    </button>
+    <button class="tab-btn" data-tab="summaries" role="tab">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Resúmenes</span>
+    </button>
+    <button class="tab-btn" data-tab="arcs" role="tab">
+      <svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/></svg>
+      <span>Arcos</span>
+    </button>
+    <button class="tab-btn" data-tab="moments" role="tab">
+      <svg viewBox="0 0 24 24"><path d="m12 3 2.5 5.5L20 9l-4 4 1 6-5-2.8L7 19l1-6-4-4 5.5-.5z"/></svg>
+      <span>Momentos</span>
+    </button>
+    <button class="tab-btn" data-tab="notes" role="tab">
+      <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      <span>Notas</span>
+    </button>
   </nav>
 
   <main>
@@ -568,9 +556,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <footer>
-    Edición GitHub Pages v8 (34 retratos + 21 resúmenes + 21 momentos + datos_grupo.json) · Tu marcador y tus notas se guardan automáticamente en este navegador (<code>localStorage</code>). Funciona sin conexión.
-  </footer>
+  <footer>Guía no oficial de lectura creada por fans (sin afiliación con Kentaro Miura, Studio Gaga, Hakusensha ni Panini) · Marcador y notas en <code>localStorage</code> + <code>datos_grupo.json</code>.</footer>
 
   <script>
     const STORAGE_KEY = "berserk_maximum_vol_v1";
@@ -1490,6 +1476,9 @@
         btn.classList.add("active");
         currentTab = btn.dataset.tab;
         renderContent();
+        if (window.innerWidth < 780) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       });
     });
 
