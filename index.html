@@ -554,6 +554,7 @@
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="characters">Quién es quién</button>
+    <button class="tab-btn" data-tab="summaries">Resúmenes</button>
     <button class="tab-btn" data-tab="arcs">Tramas y arcos</button>
     <button class="tab-btn" data-tab="moments">Mejores momentos</button>
     <button class="tab-btn" data-tab="notes">Mis notas y viñetas</button>
@@ -568,7 +569,7 @@
   <div id="toast" class="toast"></div>
 
   <footer>
-    Edición GitHub Pages v7 (34 retratos completos + 21 momentos + datos_grupo.json) · Tu marcador y tus notas se guardan automáticamente en este navegador (<code>localStorage</code>). Funciona sin conexión.
+    Edición GitHub Pages v8 (34 retratos + 21 resúmenes + 21 momentos + datos_grupo.json) · Tu marcador y tus notas se guardan automáticamente en este navegador (<code>localStorage</code>). Funciona sin conexión.
   </footer>
 
   <script>
@@ -955,6 +956,30 @@
           { fromVol: 20, text: "Guía a Farnese a través de la psique fragmentada de Casca en Elfhelm." }
         ]
       }
+    ];
+
+    const SUMMARIES = [
+      { vol: 1, title: "Vol. 1 (JP 1–2) — El Espadachín Negro", desc: "Guts, un mercenario solitario armado con la colosal Matadragones y un brazo mecánico con cañón oculto, caza Apóstoles sin descanso. Tras rescatar al elfo Puck en una taberna, derrota al Barón de la Serpiente y llega a la ciudad gobernada por el Conde, donde se cruza con el médico mutilado Vargas y su misterioso Behelit." },
+      { vol: 2, title: "Vol. 2 (JP 3–4) — Los Guardianes del Deseo e infancia", desc: "Guts derrota al Conde y presencia por primera vez a la Mano de Dios (Void, Slan, Ubik y Conrad), dejando entrever su dolor interior ante la hija del Conde, Theresia. Después, la historia da un salto atrás al arco de la Edad de Oro: el nacimiento de Guts, su dura infancia bajo las órdenes de Gambino y su primer encuentro y duelo con Griffith." },
+      { vol: 3, title: "Vol. 3 (JP 5–6) — La Banda del Halcón", desc: "Derrotado por Griffith, Guts se une a la Banda del Halcón y entabla amistad con Casca, Judeau, Pippin, Corkus y Rickert. En el asedio a un castillo se topan con lo sobrenatural por primera vez: el Apóstol Nosferatu Zodd, quien les perdona la vida al ver el Behelit Carmesí de Griffith y profetiza una muerte inevitable para Guts." },
+      { vol: 4, title: "Vol. 4 (JP 7–8) — Doldrey y el duelo en la nieve", desc: "La Banda del Halcón combate en la Guerra de los Cien Años para Midland. Guts escucha sin querer a Griffith hablar sobre su sueño con la princesa Charlotte, se sincera con Casca tras protegerla y protagoniza la gesta de los cien hombres. Tras la toma de la fortaleza de Doldrey, Guts vence a Griffith en un duelo en la nieve para buscar su propio camino." },
+      { vol: 5, title: "Vol. 5 (JP 9–10) — La caída y el rescate de Griffith", desc: "La marcha de Guts hunde emocionalmente a Griffith, quien comete un error fatal con la princesa Charlotte y es encerrado y torturado durante un año en las mazmorras. Guts conoce al herrero Godo, a Erica y al asesino Silat, y regresa con Casca y los supervivientes de la Banda para infiltrarse en la torre y rescatar a un Griffith destrozado." },
+      { vol: 6, title: "Vol. 6 (JP 11–12) — El Eclipse (inicio)", desc: "Durante la huida de Wyndham, el grupo descubre el estado irreversible de Griffith. Al caer la desesperación sobre él, se activa el Behelit Carmesí y la Banda del Halcón es arrastrada a una dimensión infernal donde aparece la Mano de Dios. Griffith decide sacrificar a todos sus compañeros para alcanzar su sueño." },
+      { vol: 7, title: "Vol. 7 (JP 13–14) — El Eclipse (final) y La Matadragones", desc: "En el clímax del Eclipse, Griffith renace como Femto. Guts pierde su brazo izquierdo y su ojo derecho intentando salvar a Casca, pero ambos sobreviven gracias a la intervención del Caballero de la Calavera. Con la mente de Casca destrozada por el trauma, Guts deja a su cuidado a Rickert, Godo y Erica, toma la Matadragones y parte en su cacería." },
+      { vol: 8, title: "Vol. 8 (JP 15–16) — Los Niños Perdidos", desc: "Guts llega a un pueblo acosado por supuestos elfos que secuestran niños. Descubre que detrás está Rosine, una niña convertida en Apóstol en el Valle Brumoso. A lo largo de un combate brutal, Puck y la joven Jill presencian hasta dónde llega la obsesión y la frialdad de Guts." },
+      { vol: 9, title: "Vol. 9 (JP 17–18) — La Santa Cadena y la Torre de la Condena", desc: "Guts es capturado temporalmente por los Caballeros de la Santa Cadena, liderados por Farnese y su fiel sirviente Serpico. El joven pícaro Isidro empieza a seguirlo. Mientras tanto, Casca escapa y termina protegida por Luca en un campo de refugiados al pie de la Torre de la Condena, gobernada por el fanático inquisidor Mozgus." },
+      { vol: 10, title: "Vol. 10 (JP 19–20) — Albion y la ceremonia de encarnación", desc: "Guts irrumpe en la Torre de la Condena para rescatar a Casca mientras el Apóstol Huevo desencadena una ceremonia apocalíptica en Albion. Mozgus se transforma en una criatura angélica y se enfrenta a Guts. Al amanecer, la ceremonia culmina con la encarnación física de Griffith en el mundo humano." },
+      { vol: 11, title: "Vol. 11 (JP 21–22) — El renacer y la Colina de las Espadas", desc: "Guts se reencuentra con el Griffith encarnado en la Colina de las Espadas y choca con Nosferatu Zodd, ahora guardián del Halcón. Griffith forma una nueva Banda del Halcón (con Locus, Irvine, Sonia y otros) para combatir al Imperio Kushan. Farnese, Serpico e Isidro se unen oficialmente al viaje de Guts." },
+      { vol: 12, title: "Vol. 12 (JP 23–24) — El viaje con Casca y la bruja Flora", desc: "El nuevo grupo viaja hacia el oeste protegiendo a Casca. En un bosque encantado conocen a la sabia bruja Flora y a su joven discípula Schierke, quienes les explican el mundo astral, les entregan equipo mágico y los preparan para los peligros que se avecinan mientras Grunbeld y los nuevos Halcones avanzan." },
+      { vol: 13, title: "Vol. 13 (JP 25–26) — Qliphoth y la Armadura Berserker", desc: "Guts desciende al plano oscuro de Qliphoth, donde se manifiesta brevemente Slan de la Mano de Dios y le deja una herida espiritual. Poco después, los Apóstoles de Griffith atacan la mansión de Flora; para defender a los suyos frente al dragón Grunbeld, Guts se pone por primera vez la Armadura Berserker." },
+      { vol: 14, title: "Vol. 14 (JP 27–28) — El puerto de Vritannis y Ganishka", desc: "El grupo llega a la ciudad portuaria de Vritannis en busca de un barco hacia la isla de los elfos, Elfhelm. Allí se cruzan con los nobles de Vandimion (la familia de Farnese) y con las fuerzas del emperador Apóstol Ganishka de Kushan, que declara la guerra abierta a Midland y a Griffith." },
+      { vol: 15, title: "Vol. 15 (JP 29–30) — La invasión Kushan y el barco", desc: "Las huestes demoníacas de Ganishka asedian Vritannis. Guts y sus compañeros combaten en el puerto para proteger a los civiles y asegurar un barco con el que zarpar. La llegada del ejército de Griffith y sus tropas decide la batalla mientras el grupo de Guts inicia la travesía marítima." },
+      { vol: 16, title: "Vol. 16 (JP 31–32) — La alianza y el avance hacia Wyndham", desc: "En una tregua tan breve como espectacular, Guts y Zodd unen fuerzas momentáneamente para golpear al emperador Ganishka. Mientras tanto, Griffith continúa su campaña triunfal contra los Kushan, consolidando su imagen de salvador ante la humanidad." },
+      { vol: 17, title: "Vol. 17 (JP 33–34) — La caída de Ganishka y Fantasía", desc: "Ganishka se transforma en un coloso divino en Wyndham. Griffith lo enfrenta y, al desviar un golpe del Caballero de la Calavera, se desata un cataclismo que fusiona el mundo físico y el astral. Criaturas míticas inundan la tierra y nace la ciudad utópica de Falconia." },
+      { vol: 18, title: "Vol. 18 (JP 35–36) — El Dios del Mar", desc: "Durante la navegación hacia Elfhelm, el barco de Guts llega a una isla solitaria tomada por cultistas y tentáculos del colosal Dios del Mar. Guts entra en el interior de la criatura con la Armadura Berserker para destruir su corazón con ayuda de la joven Isma y Schierke." },
+      { vol: 19, title: "Vol. 19 (JP 37–38) — Rickert en Falconia", desc: "Rickert, Erica y Luca llegan a la deslumbrante Falconia. Tras presenciar el verdadero rostro de los Apóstoles en el Pandemonium, Rickert se encuentra cara a cara con Griffith, le niega su lealtad con una bofetada inolvidable y huye de la ciudad aliado con Silat." },
+      { vol: 20, title: "Vol. 20 (JP 39–40) — Elfhelm y el Corredor de los Sueños", desc: "El grupo de Guts desembarca finalmente en la mágica isla de los elfos, Elfhelm, gobernada por la reina Danan. Schierke y Farnese penetran en el Corredor de los Sueños para reconstruir la mente fragmentada de Casca y consiguen despertarla, aunque el trauma hacia Guts sigue latente." },
+      { vol: 21, title: "Vol. 21 (JP 41) — Revelaciones en Elfhelm", desc: "Casca intenta asimilar su regreso en la paz aparente de Elfhelm mientras Guts recibe revelaciones clave sobre el pasado del Caballero de la Calavera y la Armadura Berserker. La calma de la isla se ve interrumpida por un visitante inesperado." }
     ];
 
     const ARCS = [
@@ -1393,6 +1418,25 @@
             </article>
           `;
         }).join("")}</div>`;
+      } else if (currentTab === "summaries") {
+        const filtered = SUMMARIES.filter(s => {
+          if (s.vol > currentVol) return false;
+          if (!q) return true;
+          return normalize(`${s.title} ${s.desc}`).includes(q);
+        }).reverse();
+
+        if (!filtered.length) {
+          contentAreaEl.innerHTML = `<div class="empty">No hay resúmenes que coincidan hasta el Tomo ${currentVol}.</div>`;
+          return;
+        }
+
+        contentAreaEl.innerHTML = filtered.map(s => `
+          <article class="list-card">
+            <div class="list-meta">Resumen · Maximum Berserk Tomo ${s.vol}</div>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+          </article>
+        `).join("");
       } else if (currentTab === "arcs") {
         const filtered = ARCS.filter(a => {
           if (a.vol > currentVol) return false;
