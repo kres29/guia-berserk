@@ -577,8 +577,8 @@
 
   <script>
     const SYNC_CONFIG = {
-      WEB_APP_URL: "https://script.google.com/macros/s/AKfycbx6f0kMpcyErYnuJI7jqegbGiEkZ_LqdrGjcRZX5m8Lj-PEiCxGTno4BZIrZF_Jj6PC/exec",
-      GOOGLE_CLIENT_ID: "232276503906-e6moanq9phftpf6lqoqofn7tmfpr2c3t.apps.googleusercontent.com"
+      WEB_APP_URL: "PON_AQUI_LA_URL_DE_TU_WEB_APP_APPS_SCRIPT",
+      GOOGLE_CLIENT_ID: "PON_AQUI_TU_CLIENT_ID.apps.googleusercontent.com"
     };
 
     const STORAGE_KEY = "berserk_maximum_vol_v1";
@@ -1864,33 +1864,6 @@
     if (idToken && isSyncConfigured()) {
       syncFromCloud(true);
     }
-
-    function initGoogleIdentity(retries = 20) {
-      if (!isSyncConfigured()) return;
-      if (!window.google || !google.accounts || !google.accounts.id) {
-        if (retries > 0) setTimeout(() => initGoogleIdentity(retries - 1), 250);
-        return;
-      }
-      if (initGoogleIdentity._done) {
-        const btnContainer = document.getElementById("gsiBtnContainer");
-        if (btnContainer && !authUser && !btnContainer.childElementCount) {
-          google.accounts.id.renderButton(btnContainer, {
-            theme: "outline",
-            size: "medium",
-            text: "signin_with"
-          });
-        }
-        return;
-      }
-      google.accounts.id.initialize({
-        client_id: SYNC_CONFIG.GOOGLE_CLIENT_ID,
-        callback: handleGoogleCredential,
-        auto_select: false
-      });
-      initGoogleIdentity._done = true;
-      initGoogleIdentity(0);
-    }
-
   </script>
 </body>
 </html>
