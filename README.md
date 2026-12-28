@@ -5,10 +5,10 @@ Guía de lectura sin spoilers y notas compartidas para el club de lectura de *Ma
 ## Ficha de estado
 
 - **Objetivo**: Guía sin spoilers por tomo con contenido editorial modular (JSON + Markdown) y notas ligeras sincronizadas con Google Sheets mediante `CLUB_TOKEN`.
-- **Estado actual**: `SPEC-01` implementada, verificada y publicada en `main` el 2026-12-28 (`docs/specs/SPEC-01-club-token-y-contenido-modular.md`).
+- **Estado actual**: `SPEC-02` (unslop UI + accesibilidad móvil) implementada, verificada y publicada en `main` el 2026-12-28 (`docs/specs/SPEC-02-unslop-ui-accesibilidad.md`).
 - **Despliegue y puerto**: GitHub Pages (estático, sin backend propio ni puerto local fijo).
 - **Stack y datos**: HTML/CSS/JS vanilla sin build + `content/` (JSON y Markdown por tomo) + Google Apps Script (`apps-script/Code.gs`) + Google Sheets (`readers`, `notes_shared`, `notes_drafts`).
-- **Pendiente / Próximos pasos**: Actualizar `apps-script/Code.gs` en el proyecto de Apps Script con `CLUB_TOKEN` y `SHEET_ID` en *Propiedades del script*, y planificar la siguiente SPEC.
+- **Pendiente / Próximos pasos**: Actualizar `apps-script/Code.gs` en Apps Script con `CLUB_TOKEN` y `SHEET_ID` en *Propiedades del script*, y definir `SPEC-03`.
 
 ## Estructura
 

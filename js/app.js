@@ -222,7 +222,7 @@
         <div class="sync-row">
           <span class="sync-status">${syncStatusMessage ? escapeHtml(syncStatusMessage) : "Introduce el CLUB_TOKEN del grupo o abre el enlace mágico <code>#token=...</code>:"}</span>
           <form id="tokenForm" class="token-form">
-            <input id="clubTokenInput" type="password" placeholder="CLUB_TOKEN" autocomplete="off" required />
+            <input id="clubTokenInput" type="password" aria-label="Código de acceso del club (CLUB_TOKEN)" placeholder="CLUB_TOKEN" autocomplete="off" required />
             <button type="submit" class="sync-btn primary">Guardar token</button>
           </form>
         </div>
@@ -274,7 +274,6 @@
     syncBarEl.innerHTML = `
       <div class="sync-row">
         <span class="sync-status">
-          <span class="status-dot ${syncConnected ? "ok" : ""}"></span>
           Conectado como <strong>${escapeHtml(activeUser)}</strong>${syncStatusMessage ? ` · ${escapeHtml(syncStatusMessage)}` : ""}
         </span>
         <div class="sync-controls">
@@ -318,7 +317,7 @@
         const isMe = normalize(r.name) === normalize(activeName);
         return `
           <div class="reader-pill ${isMe ? "active-reader" : ""}" data-reader-name="${escapeHtml(r.name)}">
-            <span class="reader-name" title="Ver guía hasta el ${escapeHtml(unit.toLowerCase())} de ${escapeHtml(r.name)}">${escapeHtml(r.name)}</span>
+            <button type="button" class="reader-name" title="Ver guía hasta el ${escapeHtml(unit.toLowerCase())} de ${escapeHtml(r.name)}">${escapeHtml(r.name)}</button>
             <button type="button" class="reader-step" data-delta="-1" aria-label="Bajar ${escapeHtml(unit.toLowerCase())}" ${isMe ? "" : "disabled"}>−</button>
             <span class="reader-vol">${escapeHtml(unitShort)}${r.vol}</span>
             <button type="button" class="reader-step" data-delta="1" aria-label="Subir ${escapeHtml(unit.toLowerCase())}" ${isMe ? "" : "disabled"}>+</button>

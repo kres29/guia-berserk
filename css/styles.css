@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #0f0e0d;
   --surface: #171514;
   --surface-alt: #221f1d;
@@ -13,6 +14,20 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; font-size: 16px; }
+::selection { background: rgba(166, 44, 38, 0.45); color: #fbf6ef; }
+
+:focus-visible {
+  outline: 2px solid #d65a53;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
 
 body {
   margin: 0;
@@ -21,8 +36,10 @@ body {
   color: var(--text);
   font-size: 1rem;
   line-height: 1.65;
-  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 2rem);
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 3.25rem);
   -webkit-font-smoothing: antialiased;
+  caret-color: #d65a53;
+  accent-color: var(--accent);
 }
 
 header {
@@ -47,8 +64,7 @@ h1 {
   font-size: 1.38rem;
   font-weight: 600;
   color: var(--text);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 h1 span { color: #d65a53; font-weight: 700; }
@@ -80,11 +96,9 @@ h1 span { color: #d65a53; font-weight: 700; }
 
 .vol-label {
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
 select#volSelect, .input-field {
@@ -269,10 +283,8 @@ main {
 .sync-status strong { color: var(--text); font-weight: 600; }
 
 .group-title {
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--muted);
   width: 100%;
 }
@@ -298,7 +310,16 @@ main {
   background: var(--accent-soft);
 }
 
-.reader-name { font-weight: 600; color: var(--text); cursor: pointer; }
+.reader-name {
+  background: transparent;
+  border: 0;
+  padding: 0.25rem 0.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  min-height: 36px;
+}
 .reader-name:hover { text-decoration: underline; }
 
 .reader-vol {
@@ -339,12 +360,9 @@ main {
 .status-banner {
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--surface);
-  border-left: 4px solid var(--accent);
-  border-top: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border: 1px solid #4d2f2d;
   padding: 0.8rem 1rem;
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border-radius: var(--radius);
   font-size: 0.94rem;
   margin-bottom: 1.15rem;
   color: var(--muted);
@@ -417,9 +435,7 @@ main {
 
 .faction-tag {
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
@@ -445,11 +461,9 @@ main {
 
 .list-meta {
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--muted);
   margin-bottom: 0.35rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .note-form {
@@ -554,20 +568,7 @@ footer {
 
 .token-form input {
   width: 180px;
-}
-
-.status-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--muted);
-  margin-right: 0.35rem;
-  vertical-align: middle;
-}
-
-.status-dot.ok {
-  background: #4ade80;
+  font-size: 1rem;
 }
 
 .sync-btn.primary {
@@ -639,12 +640,19 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .reader-step {
+    width: 44px;
+    height: 44px;
+  }
+
   .sync-btn,
-  .reader-step,
+  .reader-name,
   .vol-nav-btn,
   .note-form input,
   .note-form select,
-  .note-form textarea {
+  .note-form textarea,
+  .token-form input {
     min-height: 44px;
+    font-size: 1rem;
   }
 }
