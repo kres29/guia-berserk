@@ -84,14 +84,14 @@ h1 span { color: #d65a53; font-weight: 700; }
 
 .vol-selector {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
   align-items: center;
   width: 100%;
 }
 
 @media (min-width: 640px) {
-  .vol-selector { width: auto; }
+  .vol-selector { width: auto; flex: 1 1 360px; max-width: 520px; }
 }
 
 .vol-label {
@@ -99,6 +99,8 @@ h1 span { color: #d65a53; font-weight: 700; }
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--muted);
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 select#volSelect, .input-field {
@@ -116,13 +118,28 @@ select#volSelect {
   border-color: #5b413f;
   font-weight: 500;
   cursor: pointer;
-  flex: 1 1 220px;
+  flex: 1 1 auto;
+  min-width: 0;
   max-width: 100%;
+  height: 44px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .input-field:focus, #searchInput:focus {
   outline: none;
   border-color: #d65a53;
+}
+
+.vol-nav-btn {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .vol-nav-btn, .action-btn {
@@ -131,12 +148,15 @@ select#volSelect {
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 0.62rem 0.95rem;
   font-size: 0.94rem;
   font-weight: 500;
   min-height: 44px;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.action-btn {
+  padding: 0.62rem 0.95rem;
 }
 
 .vol-nav-btn:hover:not(:disabled), .action-btn:hover:not(:disabled) {
@@ -654,5 +674,18 @@ footer {
   .token-form input {
     min-height: 44px;
     font-size: 1rem;
+  }
+}
+
+.note-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@media (max-width: 860px) {
+  .note-header-actions .action-btn {
+    min-height: 44px;
   }
 }

@@ -17,9 +17,11 @@
   let NOTES_KEY = "";
   let USER_KEY = "";
   let GROUP_KEY = "";
+  let SEEN_NOTES_KEY = "";
 
   let currentVol = 1;
   let currentTab = "characters";
+  let editingNoteId = null;
   let syncBusy = false;
   let syncStatusMessage = "";
   let syncConnected = false;
@@ -128,6 +130,39 @@
 
   function saveNotes(notes) {
     localStorage.setItem(NOTES_KEY, JSON.stringify(notes.map(normalizeNote)));
+    updateNotesBadge();
+  }
+
+  function loadSeenNoteIds() {
+    try {
+      const raw = localStorage.getItem(SEEN_NOTES_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function markVisibleNotesSeen() {
+    if (!SEEN_NOTES_KEY) return;
+    const seen = loadSeenNoteIds();
+    for (const n of loadNotes()) {
+      if (!isNoteSpoilerLocked(n)) seen.add(n.id);
+    }
+    localStorage.setItem(SEEN_NOTES_KEY, JSON.stringify(Array.from(seen)));
+    updateNotesBadge();
+  }
+
+  function updateNotesBadge() {
+    const notesBtn = document.querySelector('.tab-btn[data-tab="notes"] span');
+    if (!notesBtn) return;
+    if (!SEEN_NOTES_KEY || currentTab === "notes") {
+      notesBtn.textContent = "Notas";
+      return;
+    }
+    const seen = loadSeenNoteIds();
+    const unseen = loadNotes().filter(n => !isNoteSpoilerLocked(n) && !seen.has(n.id)).length;
+    notesBtn.textContent = unseen > 0 ? `Notas (${unseen})` : "Notas";
   }
 
   function isNoteSpoilerLocked(note) {
@@ -526,9 +561,10 @@
           <textarea class="input-field" id="noteText" rows="3" placeholder="Impresiones, teorías o detalles que quieras comentar sin spoilear a quien va más atrás..." required></textarea>
         </div>
         <div class="note-toolbar">
-          <span class="subtitle">${syncClient && syncClient.getToken() && syncClient.getConfigStatus().ok ? "Se guardará en local y en Google Sheets." : "Sin CLUB_TOKEN: se guardará solo en este navegador."}</span>
+          <span class="subtitle" id="noteFormHint">${editingNoteId ? "Editando tu nota" : (syncClient && syncClient.getToken() && syncClient.getConfigStatus().ok ? "Se guardará en local y en Google Sheets." : "Sin CLUB_TOKEN: se guardará solo en este navegador.")}</span>
           <div class="note-actions">
-            <button type="submit" class="action-btn primary" ${syncBusy ? "disabled" : ""}>Publicar nota</button>
+            ${editingNoteId ? `<button type="button" class="action-btn" id="cancelNoteEditBtn">Cancelar</button>` : ""}
+            <button type="submit" class="action-btn primary" id="publishNoteBtn" ${syncBusy ? "disabled" : ""}>${editingNoteId ? "Guardar cambios" : "Publicar nota"}</button>
           </div>
         </div>
       </form>
@@ -556,11 +592,18 @@
               </article>
             `;
           }
+          const isMine = normalize(n.user) === normalize(activeUser);
           return `
             <article class="list-card">
               <div class="note-card-header">
                 <div class="list-meta">${escapeHtml(unit)} ${n.volume}${n.ref ? ` · ${escapeHtml(n.ref)}` : ""}${n.spoilerUpTo > n.volume ? ` · Spoiler hasta ${n.spoilerUpTo}` : ""}${n.createdAt ? ` · ${escapeHtml(formatDate(n.createdAt))}` : ""}</div>
-                <span class="author-badge">${escapeHtml(n.user)}</span>
+                <div class="note-header-actions">
+                  <span class="author-badge">${escapeHtml(n.user)}</span>
+                  ${isMine ? `
+                    <button type="button" class="action-btn" data-edit-note="${escapeHtml(n.id)}" ${syncBusy ? "disabled" : ""}>Editar</button>
+                    <button type="button" class="action-btn danger" data-del-note="${escapeHtml(n.id)}" ${syncBusy ? "disabled" : ""}>Borrar</button>
+                  ` : ""}
+                </div>
               </div>
               ${n.title ? `<h3>${escapeHtml(n.title)}</h3>` : ""}
               <p>${escapeHtml(n.text)}</p>
@@ -572,48 +615,106 @@
     contentAreaEl.innerHTML = formHtml + listHtml;
 
     const noteVolEl = document.getElementById("noteVolume");
+    const noteTitleEl = document.getElementById("noteTitle");
+    const noteRefEl = document.getElementById("noteRef");
+    const noteTextEl = document.getElementById("noteText");
+    const cancelEditBtn = document.getElementById("cancelNoteEditBtn");
+
+    if (cancelEditBtn) {
+      cancelEditBtn.addEventListener("click", () => {
+        editingNoteId = null;
+        renderContent();
+      });
+    }
+
+    contentAreaEl.querySelectorAll("[data-edit-note]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = loadNotes().find(n => n.id === btn.dataset.editNote);
+        if (!target) return;
+        editingNoteId = target.id;
+        renderContent();
+        document.getElementById("noteVolume").value = String(target.volume);
+        document.getElementById("noteTitle").value = target.title || "";
+        document.getElementById("noteRef").value = target.ref || "";
+        document.getElementById("noteText").value = target.text || "";
+        document.getElementById("noteText").focus();
+      });
+    });
+
+    contentAreaEl.querySelectorAll("[data-del-note]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.delNote;
+        if (!window.confirm("¿Seguro que quieres borrar esta nota?")) return;
+        if (editingNoteId === id) editingNoteId = null;
+        const remaining = loadNotes().filter(n => n.id !== id);
+        saveNotes(remaining);
+        renderContent();
+
+        if (syncClient && syncClient.getConfigStatus().ok && syncClient.getToken()) {
+          setSyncBusy(true, "Borrando nota en Sheets…");
+          try {
+            const data = await syncClient.deleteNote(id);
+            if (Array.isArray(data.notes)) saveNotes(data.notes);
+            syncConnected = true;
+            syncStatusMessage = `${loadNotes().length} notas`;
+            showToast("Nota borrada");
+            renderContent();
+          } catch (err) {
+            syncConnected = false;
+            syncStatusMessage = err.message;
+            showToast(`Borrada en local; error en Sheets: ${err.message}`);
+          } finally {
+            setSyncBusy(false);
+          }
+        } else {
+          showToast("Nota borrada");
+        }
+      });
+    });
 
     document.getElementById("noteForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const user = getUserName();
       const volume = Math.max(1, Number(noteVolEl.value) || currentVol);
       const spoilerUpTo = volume;
-      const title = document.getElementById("noteTitle").value.trim();
-      const ref = document.getElementById("noteRef").value.trim();
-      const text = document.getElementById("noteText").value.trim();
+      const title = noteTitleEl.value.trim();
+      const ref = noteRefEl.value.trim();
+      const text = noteTextEl.value.trim();
       if (!text && !title) return;
 
-      setUserName(user);
-      ensureCurrentUserInGroup(user, currentVol);
-      renderGroupBar();
-      renderSyncBar();
-
+      const isEdit = Boolean(editingNoteId);
+      const existing = isEdit ? loadNotes().find(n => n.id === editingNoteId) : null;
       const note = normalizeNote({
-        id: "note_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        id: isEdit ? editingNoteId : ("note_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
         user,
         volume,
         spoilerUpTo,
         title,
         ref,
         text,
-        createdAt: new Date().toISOString()
+        createdAt: existing ? existing.createdAt : new Date().toISOString()
       });
 
       const localNotes = loadNotes();
-      localNotes.push(note);
+      const idx = localNotes.findIndex(n => n.id === note.id);
+      if (idx >= 0) localNotes[idx] = note;
+      else localNotes.push(note);
+      editingNoteId = null;
       saveNotes(localNotes);
+      markVisibleNotesSeen();
       renderContent();
 
       if (syncClient && syncClient.getConfigStatus().ok && syncClient.getToken()) {
-        setSyncBusy(true, "Guardando nota en Sheets…");
+        setSyncBusy(true, isEdit ? "Actualizando nota en Sheets…" : "Guardando nota en Sheets…");
         try {
           const data = await syncClient.saveNote(note);
           if (Array.isArray(data.notes)) {
             saveNotes(data.notes);
+            markVisibleNotesSeen();
           }
           syncConnected = true;
-          syncStatusMessage = `Conectado · ${loadNotes().length} notas`;
-          showToast("Nota publicada en Google Sheets");
+          syncStatusMessage = `${loadNotes().length} notas`;
+          showToast(isEdit ? "Nota actualizada en Google Sheets" : "Nota publicada en Google Sheets");
           renderContent();
         } catch (err) {
           syncConnected = false;
@@ -623,7 +724,7 @@
           setSyncBusy(false);
         }
       } else {
-        showToast("Nota guardada en este navegador");
+        showToast(isEdit ? "Nota actualizada en este navegador" : "Nota guardada en este navegador");
       }
     });
   }
@@ -634,7 +735,10 @@
     if (currentTab === "summaries") return renderSummaries(q);
     if (currentTab === "arcs") return renderArcs(q);
     if (currentTab === "moments") return renderMoments(q);
-    if (currentTab === "notes") return renderNotes(q);
+    if (currentTab === "notes") {
+      markVisibleNotesSeen();
+      return renderNotes(q);
+    }
   }
 
   function initVolumeSelector() {
@@ -712,6 +816,7 @@
       NOTES_KEY = `${prefix}_notes_v1`;
       USER_KEY = `${prefix}_user_v1`;
       GROUP_KEY = `${prefix}_group_v1`;
+      SEEN_NOTES_KEY = `${prefix}_seen_notes_v1`;
 
       // Asegurar semillas iniciales si aún no hay grupo en localStorage
       if (!localStorage.getItem(GROUP_KEY)) {
@@ -746,6 +851,7 @@
       renderSyncBar();
       renderGroupBar();
       updateBanner();
+      updateNotesBadge();
       renderContent();
 
       if (tokenFromHash) {
