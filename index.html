@@ -1864,6 +1864,32 @@
     if (idToken && isSyncConfigured()) {
       syncFromCloud(true);
     }
+
+    function initGoogleIdentity(retries = 20) {
+      if (!isSyncConfigured()) return;
+      if (!window.google || !google.accounts || !google.accounts.id) {
+        if (retries > 0) setTimeout(() => initGoogleIdentity(retries - 1), 250);
+        return;
+      }
+      if (initGoogleIdentity._done) {
+        const btnContainer = document.getElementById("gsiBtnContainer");
+        if (btnContainer && !authUser && !btnContainer.childElementCount) {
+          google.accounts.id.renderButton(btnContainer, {
+            theme: "outline",
+            size: "medium",
+            text: "signin_with"
+          });
+        }
+        return;
+      }
+      google.accounts.id.initialize({
+        client_id: SYNC_CONFIG.GOOGLE_CLIENT_ID,
+        callback: handleGoogleCredential,
+        auto_select: false
+      });
+      initGoogleIdentity._done = true;
+      initGoogleIdentity(0);
+    }
   </script>
 </body>
 </html>
