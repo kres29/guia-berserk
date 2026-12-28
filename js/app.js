@@ -483,17 +483,30 @@
       return;
     }
 
-    contentAreaEl.innerHTML = list.map(v => `
-      <article class="list-card">
-        <div class="list-meta">${escapeHtml(getUnitLabel())} ${v.volume}</div>
-        <h3>${escapeHtml(v.title)}</h3>
-        <div class="summary-body">${renderParagraphs(v.summary)}</div>
-        <details class="md-details" data-md-vol="${v.volume}">
-          <summary>Ver ficha editorial en Markdown (${escapeHtml(v.markdownFile || `volumes/${String(v.volume).padStart(2, "0")}.md`)})</summary>
-          <div class="md-body">Cargando apuntes…</div>
-        </details>
-      </article>
-    `).join("");
+    contentAreaEl.innerHTML = list.map(v => {
+      const recapHtml = Array.isArray(v.recap) && v.recap.length
+        ? `
+          <details class="recap-details" ${Number(v.volume) === currentVol ? "open" : ""}>
+            <summary>Cómo empieza este tomo</summary>
+            <ul class="recap-list">
+              ${v.recap.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+            </ul>
+          </details>
+        `
+        : "";
+      return `
+        <article class="list-card">
+          <div class="list-meta">${escapeHtml(getUnitLabel())} ${v.volume}</div>
+          <h3>${escapeHtml(v.title)}</h3>
+          ${recapHtml}
+          <div class="summary-body">${renderParagraphs(v.summary)}</div>
+          <details class="md-details" data-md-vol="${v.volume}">
+            <summary>Ver ficha editorial en Markdown (${escapeHtml(v.markdownFile || `volumes/${String(v.volume).padStart(2, "0")}.md`)})</summary>
+            <div class="md-body">Cargando apuntes…</div>
+          </details>
+        </article>
+      `;
+    }).join("");
 
     contentAreaEl.querySelectorAll(".md-details").forEach(details => {
       details.addEventListener("toggle", async () => {
