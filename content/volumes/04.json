@@ -2,7 +2,7 @@
   "bookId": "berserk-maximum",
   "volume": 4,
   "title": "Vol. 4 (JP 7–8) — Doldrey y el duelo en la nieve",
-  "summary": "La Banda del Halcón combate en la Guerra de los Cien Años para Midland. Guts escucha sin querer a Griffith hablar sobre su sueño con la princesa Charlotte, se sincera con Casca tras protegerla y protagoniza la gesta de los cien hombres. Tras la toma de la fortaleza de Doldrey, Guts vence a Griffith en un duelo en la nieve para buscar su propio camino.",
+  "summary": "La Banda del Halcón se convierte en una leyenda dentro de la Guerra de los Cien Años sirviendo al reino de Midland. Mientras Griffith asciende en la corte y deslumbra a la princesa Charlotte, Guts escucha por accidente el famoso discurso en la fuente sobre lo que Griffith considera un verdadero amigo: alguien que tiene su propio sueño y no vive solo para cumplir el de otro.\n\nEn el frente, Guts y Casca bajan la guardia por primera vez durante una noche de lluvia en el bosque, y Guts protagoniza la gesta imposible de derrotar solo a cien mercenarios para protegerla. Con la victoria en el horizonte, las dudas de Guts sobre su lugar junto a Griffith empiezan a tomar forma.",
   "moments": [
     {
       "title": "El discurso de Griffith sobre su sueño",
@@ -21,5 +21,10 @@
   "arcStarts": [
     "Guerra de los Cien Años y la caída del Halcón"
   ],
-  "markdownFile": "content/volumes/04.md"
+  "markdownFile": "content/volumes/04.md",
+  "questions": [
+    "¿Tienes empatía por la ambición de Griffith o te resulta inquietante?",
+    "¿Crees que la conversación en la fuente marcó el verdadero principio de la ruptura entre Guts y Griffith?",
+    "¿Qué momento te impactó más: la cueva o los cien hombres?"
+  ]
 }

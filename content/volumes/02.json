@@ -2,7 +2,7 @@
   "bookId": "berserk-maximum",
   "volume": 2,
   "title": "Vol. 2 (JP 3–4) — Los Guardianes del Deseo e infancia",
-  "summary": "Guts derrota al Conde y presencia por primera vez a la Mano de Dios (Void, Slan, Ubik y Conrad), dejando entrever su dolor interior ante la hija del Conde, Theresia. Después, la historia da un salto atrás al arco de la Edad de Oro: el nacimiento de Guts, su dura infancia bajo las órdenes de Gambino y su primer encuentro y duelo con Griffith.",
+  "summary": "En el desenlace del duelo contra el Conde, el Behelit activa un umbral infernal donde Guts presencia de nuevo a la Mano de Dios (Void, Slan, Ubik y Conrad). Por primera vez se descubre que el espadachín guarda una herida personal muy profunda con ellos. Cuando la hija del Conde, Theresia, se queda rota tras el sacrificio fallido de su padre y jura odio a Guts, la coraza de cinismo del protagonista se resquebraja en una de las escenas más humanas del arranque.\n\nInmediatamente después, la historia da un giro narrativo monumental hacia atrás: el inicio de la Edad de Oro. Conocemos el nacimiento de Guts bajo un árbol, su cruda infancia como niño soldado junto a Gambino, la violencia que forjó su carácter desconfiado y su primer encuentro y duelo contra Griffith, el joven líder de la Banda del Halcón.",
   "moments": [
     {
       "title": "La invocación de la Mano de Dios y las lágrimas de Guts",
@@ -26,5 +26,10 @@
   "arcStarts": [
     "Arco de la Edad de Oro (Infancia y Banda del Halcón)"
   ],
-  "markdownFile": "content/volumes/02.md"
+  "markdownFile": "content/volumes/02.md",
+  "questions": [
+    "¿Cómo cambia tu opinión de Guts la viñeta final ante Theresia?",
+    "¿Qué te ha parecido pasar de la fantasía oscura del presente al flashback de la infancia?",
+    "¿Qué te transmite Griffith en su primera aparición?"
+  ]
 }

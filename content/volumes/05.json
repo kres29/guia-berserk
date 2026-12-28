@@ -2,7 +2,7 @@
   "bookId": "berserk-maximum",
   "volume": 5,
   "title": "Vol. 5 (JP 9–10) — La caída y el rescate de Griffith",
-  "summary": "La marcha de Guts hunde emocionalmente a Griffith, quien comete un error fatal con la princesa Charlotte y es encerrado y torturado durante un año en las mazmorras. Guts conoce al herrero Godo, a Erica y al asesino Silat, y regresa con Casca y los supervivientes de la Banda para infiltrarse en la torre y rescatar a un Griffith destrozado.",
+  "summary": "Tras la espectacular conquista de la fortaleza de Doldrey gracias a la estrategia de Griffith y la fuerza de Guts contra Boscogn, llega el desenlace emocional de la Edad de Oro: Guts decide marcharse para encontrar su propio camino y vence a Griffith en un duelo breve e inolvidable en la nieve.\n\nLa ausencia de Guts desmorona el autocontrol de Griffith, que comete un error fatal con la princesa Charlotte y es arrestado, torturado y encerrado durante un año en la Torre del Renacimiento. Mientras tanto, Guts conoce al herrero Godo, a Erica y al asesino Silat antes de regresar con Casca y los supervivientes de la Banda para infiltrarse en Wyndham y rescatar a un Griffith completamente destrozado.",
   "moments": [
     {
       "title": "La toma de la fortaleza de Doldrey",
@@ -15,6 +15,10 @@
     {
       "title": "La caída de Griffith en la torre",
       "desc": "Un impulso fatal rompe la racha perfecta del Halcón y precipita el inicio del tramo más oscuro del arco."
+    },
+    {
+      "title": "El rescate en la mazmorra",
+      "desc": "El choque emocional de Guts y Casca al descubrir hasta qué punto han destruido a Griffith."
     }
   ],
   "charactersIntro": [
@@ -24,5 +28,10 @@
     "Silat"
   ],
   "arcStarts": [],
-  "markdownFile": "content/volumes/05.md"
+  "markdownFile": "content/volumes/05.md",
+  "questions": [
+    "¿Entiendes la decisión de Guts de irse en la nieve o te parece egoísta?",
+    "¿Hasta qué punto crees que Griffith dependía emocionalmente de Guts?",
+    "¿Qué sensación te dejó la escena del rescate en la torre?"
+  ]
 }

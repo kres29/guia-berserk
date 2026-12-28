@@ -10,12 +10,20 @@
         "text": "Un mercenario solitario, tuerto y manco (con un brazo prótesis de hierro y cañón oculto), que blande una espada colosal y caza Apóstoles sin descanso."
       },
       {
+        "fromVol": 2,
+        "text": "En su enfrentamiento contra el Conde deja entrever una grieta humana tras su coraza de hierro. Después, el salto al pasado muestra su infancia brutal entre mercenarios bajo el mando de Gambino y el duelo en el que Griffith cambia su destino."
+      },
+      {
         "fromVol": 3,
         "text": "En el flashback de la Edad de Oro, es un joven mercenario que pierde un duelo contra Griffith y se une a la Banda del Halcón, convirtiéndose en el líder de la vanguardia."
       },
       {
         "fromVol": 4,
         "text": "Tras ganar la batalla de Doldrey, decide abandonar la Banda del Halcón para encontrar su propio sueño y ser igual a Griffith. Vence a Griffith en el duelo en la nieve."
+      },
+      {
+        "fromVol": 5,
+        "text": "Conoce al herrero Godo y a Erica en un breve respiro lejos de la guerra. Al enterarse de la caída y encarcelamiento de Griffith, regresa junto a Casca y los supervivientes de la Banda para rescatarlo de la Torre del Renacimiento."
       },
       {
         "fromVol": 6,
@@ -50,6 +58,10 @@
         "text": "Un pequeño elfo curioso y compasivo que Guts salva en una taberna. Aporta humor, humanidad y polvo curativo en los momentos más oscuros."
       },
       {
+        "fromVol": 2,
+        "text": "Es el único testigo directo de la vulnerabilidad de Guts tras su choque con la Mano de Dios y Theresia. Su compasión actúa como espejo moral frente a la frialdad con la que el Espadachín Negro oculta su dolor."
+      },
+      {
         "fromVol": 12,
         "text": "Se convierte en el guía y cómplice inseparable de Isidro, al tiempo que equilibra el tono sombrío del grupo."
       }
@@ -66,8 +78,16 @@
         "text": "En el arco de la Edad de Oro, es el carismático líder de la Banda del Halcón. Ambiciona tener su propio reino a cualquier precio."
       },
       {
+        "fromVol": 3,
+        "text": "Lidera a la Banda del Halcón con un carisma magnético que une a bandidos y mercenarios bajo un mismo sueño. En el asedio donde aparece Zodd, se enfrenta sin dudarlo a un monstruo imposible para salvar a Guts y despierta la profecía del Behelit Carmesí."
+      },
+      {
         "fromVol": 4,
         "text": "Héroe de guerra en Midland. La marcha de Guts lo desestabiliza emocionalmente y comete una imprudencia con la princesa Charlotte que lo lleva a las mazmorras."
+      },
+      {
+        "fromVol": 5,
+        "text": "Roto emocionalmente por la partida de Guts, comete un error impulsivo con la princesa Charlotte y es arrestado, torturado y mutilado durante un año en las mazmorras de Wyndham. Cuando Guts y la Banda logran rescatarlo, apenas queda una sombra de su antiguo esplendor."
       },
       {
         "fromVol": 6,
@@ -94,8 +114,20 @@
         "text": "La guerrera más fiel y capaz de la Banda del Halcón. Al principio siente celos y resentimiento hacia Guts por la atención que Griffith le presta."
       },
       {
+        "fromVol": 3,
+        "text": "Comandante implacable y segundo al mando de la Banda del Halcón, vive dividida entre su devoción incondicional por Griffith y la creciente fricción con Guts, cuya temeridad pone a prueba su autoridad en el campo de batalla."
+      },
+      {
         "fromVol": 4,
         "text": "Supera sus diferencias con Guts y se convierte en su apoyo emocional; se enamoran cuando él regresa tras su ausencia."
+      },
+      {
+        "fromVol": 5,
+        "text": "Durante el año de ausencia de Guts y el encarcelamiento de Griffith, mantiene viva a la Banda del Halcón perseguida por Midland. Lidera la incursión de rescate en Wyndham y se derrumba al ver el estado irreversible en el que ha quedado Griffith."
+      },
+      {
+        "fromVol": 6,
+        "text": "Atrapada en el Eclipse junto al resto de la Banda, intenta proteger a los suyos mientras todo lo que admiraba de Griffith se convierte en pesadilla."
       },
       {
         "fromVol": 7,
@@ -146,6 +178,10 @@
         "text": "Un temible Apóstol obsesionado con luchar contra los más fuertes. Perdona la vida a Guts y Griffith al ver el Behelit Carmesí."
       },
       {
+        "fromVol": 6,
+        "text": "Permanece en el umbral exterior del Eclipse como espectador de la ceremonia de sacrificio. Cuando el Caballero de la Calavera irrumpe para rescatar a Guts y Casca, Zodd se bate en duelo con él."
+      },
+      {
         "fromVol": 11,
         "text": "Se convierte en el guardián y servidor más poderoso del Griffith encarnado."
       },
@@ -164,6 +200,14 @@
       {
         "fromVol": 3,
         "text": "El miembro más joven de la Banda del Halcón. Por suerte, se quedó atrás y no entró en el Eclipse."
+      },
+      {
+        "fromVol": 5,
+        "text": "Tras la caída de Griffith, acompaña a Casca y a los supervivientes en la clandestinidad, mostrando lealtad y valentía pese a su corta edad."
+      },
+      {
+        "fromVol": 6,
+        "text": "Queda rezagado en el campamento exterior junto a otros heridos y sufre el ataque de los Apóstoles que acuden al Eclipse; el Caballero de la Calavera interviene a tiempo para salvarlo."
       },
       {
         "fromVol": 7,
@@ -242,6 +286,14 @@
         "text": "Un miembro tranquilo, perceptivo y muy querido de la Banda del Halcón. Experto con los cuchillos arrojadizos y siempre atento al ánimo de sus compañeros."
       },
       {
+        "fromVol": 4,
+        "text": "Observa en silencio cómo crecen los sentimientos entre Guts y Casca durante la Guerra de los Cien Años, actuando siempre como el mediador más perspicaz de la Banda."
+      },
+      {
+        "fromVol": 5,
+        "text": "Apoya a Casca para mantener unida a la Banda durante la huida de Midland y participa en la infiltración silenciosa para rescatar a Griffith."
+      },
+      {
         "fromVol": 6,
         "text": "Durante el Eclipse protege a Casca con valentía hasta su último aliento."
       }
@@ -258,6 +310,10 @@
         "text": "El miembro más fuerte y corpulento de la Banda del Halcón. De pocas palabras, leal y siempre en primera línea de batalla."
       },
       {
+        "fromVol": 5,
+        "text": "Sigue siendo el pilar inquebrantable de la Banda durante el exilio y la operación de rescate en las mazmorras de Wyndham, protegiendo a sus compañeros sin alzar nunca la voz."
+      },
+      {
         "fromVol": 6,
         "text": "Lucha sin retroceder durante el Eclipse para ganar tiempo para Guts y Casca."
       }
@@ -272,6 +328,10 @@
       {
         "fromVol": 3,
         "text": "Antiguo bandido y miembro de la Banda del Halcón. Lenguaraz y celoso de Guts al principio, pero profundamente leal al sueño de Griffith."
+      },
+      {
+        "fromVol": 5,
+        "text": "Aunque sigue resentido con Guts por haberse marchado, permanece junto a la Banda del Halcón y participa en el rescate de Griffith aferrándose al sueño de riqueza y estatus que prometía el Halcón."
       },
       {
         "fromVol": 6,
@@ -340,6 +400,10 @@
       {
         "fromVol": 4,
         "text": "Su encuentro nocturno con Griffith tras la marcha de Guts desencadena la ira del rey y la caída en desgracia del Halcón."
+      },
+      {
+        "fromVol": 5,
+        "text": "Su encuentro impulsivo con Griffith precipita la ira del rey de Midland y la caída de la Banda del Halcón. Pese al peligro, ayuda a Guts y a los Halcones a abrirse paso hacia la torre donde Griffith está encerrado."
       },
       {
         "fromVol": 14,
@@ -534,6 +598,10 @@
         "text": "Maestro de artes marciales del clan Bakiraka que se enfrenta a Guts en el torneo y en la huida."
       },
       {
+        "fromVol": 6,
+        "text": "Reaparece brevemente en torno al torneo y la guerra con Midland, reafirmando su papel como un guerrero prodigioso movido por el honor de su clan."
+      },
+      {
         "fromVol": 19,
         "text": "Se alía con Rickert tras ser testigo del verdadero rostro de los Apóstoles de Falconia."
       }
@@ -548,6 +616,10 @@
       {
         "fromVol": 1,
         "text": "Los cuatro seres trascendentales que sirven a la causalidad y presiden el sacrificio de los Behelit. Void es el portavoz cerebral; Slan, la dama de las entrañas; Ubik y Conrad, los manipuladores."
+      },
+      {
+        "fromVol": 2,
+        "text": "Se manifiestan por primera vez en el mundo humano cuando el Conde activa su Behelit en un último desespero. Void, Slan, Ubik y Conrad revelan la ley de causalidad que rige los sacrificios y dejan entrever una historia previa con Guts."
       },
       {
         "fromVol": 6,
@@ -588,6 +660,66 @@
       {
         "fromVol": 20,
         "text": "Guía a Farnese a través de la psique fragmentada de Casca en Elfhelm."
+      }
+    ]
+  },
+  {
+    "name": "Rey de Midland",
+    "aliases": "Monarca de Midland · Padre de Charlotte",
+    "faction": "Reino de Midland",
+    "introVol": 3,
+    "updates": [
+      {
+        "fromVol": 3,
+        "text": "El soberano del reino de Midland durante la Guerra de los Cien Años. Aunque inicialmente reconoce el talento militar de Griffith y lo asciende en la corte, observa con creciente recelo el magnetismo del líder de los Halcones."
+      },
+      {
+        "fromVol": 5,
+        "text": "Tras descubrir la relación entre Griffith y su hija Charlotte, su obsesión y desequilibrio emocional estallan: ordena arrestar y torturar brutalmente a Griffith durante un año y persigue a la Banda del Halcón como traidora."
+      }
+    ]
+  },
+  {
+    "name": "Adon Coborlwitz",
+    "aliases": "Comandante de los Rinocerontes Azules",
+    "faction": "Imperio de Tudor",
+    "introVol": 3,
+    "updates": [
+      {
+        "fromVol": 3,
+        "text": "Un ostentoso comandante del Imperio de Tudor orgulloso de las supuestas técnicas centenarias de su familia. Sirve como rival recurrente de la Banda del Halcón, combinando arrogancia y un toque casi cómico."
+      },
+      {
+        "fromVol": 4,
+        "text": "Encabeza la defensa de Doldrey y el acoso contra los Halcones antes de caer frente a la superioridad táctica y física de Casca y Guts."
+      }
+    ]
+  },
+  {
+    "name": "General Boscogn",
+    "aliases": "El invicto de Tudor · Comandante de Doldrey",
+    "faction": "Imperio de Tudor",
+    "introVol": 4,
+    "updates": [
+      {
+        "fromVol": 4,
+        "text": "El general más temido del Imperio de Tudor, conocido por su disciplina férrea, su enorme alabarda y su respeto estricto por el honor militar. Se convierte en el mayor obstáculo estratégico para la Banda del Halcón."
+      },
+      {
+        "fromVol": 5,
+        "text": "Protagoniza un duelo feroz y memorable contra Guts en el clímax de la batalla por la fortaleza de Doldrey, demostrando que es uno de los guerreros humanos más formidables de la Edad de Oro."
+      }
+    ]
+  },
+  {
+    "name": "Wyald",
+    "aliases": "Comandante de los Perros Negros",
+    "faction": "Reino de Midland",
+    "introVol": 6,
+    "updates": [
+      {
+        "fromVol": 6,
+        "text": "El salvaje y sádico líder de la orden de los Perros Negros, enviado por el rey de Midland para cazar a los supervivientes de la Banda del Halcón durante su huida. Su crueldad desmedida y su naturaleza monstruosa empujan al grupo al límite antes del Eclipse."
       }
     ]
   }

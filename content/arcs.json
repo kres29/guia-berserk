@@ -1,47 +1,101 @@
 [
   {
     "vol": 1,
+    "endVol": 2,
     "title": "Arco del Espadachín Negro",
-    "desc": "Presentación directa de Guts ya herido y vengativo, acompañado de Puck. Vemos la crueldad de los Apóstoles y el misterio del Behelit y la Mano de Dios."
+    "themes": [
+      "Venganza",
+      "Oscuridad",
+      "Causalidad"
+    ],
+    "desc": "Presentación directa de Guts ya herido y vengativo, acompañado por el elfo Puck en un mundo medieval podrido donde los Apóstoles abusan de su poder.\n\nA través del Barón de la Serpiente, el Conde y la primera aparición de la Mano de Dios, el arco establece el tono brutal de la serie, el misterio del Behelit y la grieta humana que Guts oculta bajo su armadura."
   },
   {
     "vol": 2,
+    "endVol": 3,
     "title": "Arco de la Edad de Oro (Infancia y Banda del Halcón)",
-    "desc": "Retroceso al pasado de Guts: su dura infancia como mercenario, su derrota frente a Griffith y su entrada en la Banda del Halcón."
+    "themes": [
+      "Origen",
+      "Camaradería",
+      "Ambición"
+    ],
+    "desc": "Retroceso al pasado de Guts: su nacimiento bajo un árbol, su dura infancia como niño mercenario junto a Gambino y la derrota frente a Griffith que lo incorpora a la Banda del Halcón.\n\nAquí nace el corazón emocional de la obra: la amistad con Casca, Judeau, Pippin, Corkus y Rickert, contrastada con la primera sombra sobrenatural de Nosferatu Zodd y la profecía del Behelit Carmesí."
   },
   {
     "vol": 4,
+    "endVol": 5,
     "title": "Guerra de los Cien Años y la caída del Halcón",
-    "desc": "La batalla de Doldrey encumbra a Griffith y Guts, pero el deseo de Guts de caminar por sí solo desencadena una tragedia en cascada."
+    "themes": [
+      "Identidad",
+      "Honor",
+      "Ruptura"
+    ],
+    "desc": "La batalla de Doldrey y el enfrentamiento con Boscogn encumbran a Griffith y a la Banda del Halcón como leyendas de Midland.\n\nSin embargo, el discurso de Griffith sobre los sueños y el deseo de Guts de caminar por sí solo desencadenan el duelo en la nieve, la caída de Griffith en la torre y una operación de rescate desesperada que ya no tiene vuelta atrás."
   },
   {
     "vol": 6,
+    "endVol": 7,
     "title": "El Eclipse",
-    "desc": "El punto de inflexión de toda la serie: la traición absoluta de Griffith para ascender a la Mano de Dios y el origen del odio y las cicatrices de Guts."
+    "themes": [
+      "Traición",
+      "Sacrificio",
+      "Tragedia"
+    ],
+    "desc": "El punto de inflexión de toda la serie: la desesperación de un Griffith destrozado activa el Behelit Carmesí y arrastra a la Banda del Halcón a una pesadilla bajo un sol eclipsado.\n\nSu elección ante la Mano de Dios transforma a Griffith en Femto y da origen a la Marca del Sacrificio, a la pérdida de Guts y Casca y al viaje que enlaza directamente con el Tomo 1."
   },
   {
     "vol": 8,
+    "endVol": 8,
     "title": "Arco de la Condena: Los Niños Perdidos",
+    "themes": [
+      "Obsesión",
+      "Inocencia",
+      "Monstruos"
+    ],
     "desc": "Guts regresa al presente con la Matadragones y se enfrenta a Rosine en una historia oscura que refleja su propia deshumanización."
   },
   {
     "vol": 9,
+    "endVol": 11,
     "title": "Arco de la Condena: La Torre de la Condena (Albion)",
+    "themes": [
+      "Fe",
+      "Redención",
+      "Renacer"
+    ],
     "desc": "Inquisición, Farnese, Serpico, Isidro y el rescate de Casca en una noche apocalíptica donde el mundo vuelve a cambiar para siempre."
   },
   {
     "vol": 12,
+    "endVol": 13,
     "title": "Arco del Halcón Milenario: El viaje y la Armadura",
+    "themes": [
+      "Magia",
+      "Compañía",
+      "Límite"
+    ],
     "desc": "El grupo de Guts se consolida con Schierke. Se introduce la magia espiritual, la bruja Flora y la Armadura Berserker."
   },
   {
     "vol": 14,
+    "endVol": 17,
     "title": "Guerra contra Ganishka y el nacimiento de Fantasía",
+    "themes": [
+      "Imperios",
+      "Fantasía",
+      "Cataclismo"
+    ],
     "desc": "El choque entre el Imperio Kushan y el Halcón de Luz culmina en un cataclismo que une el mundo humano y el astral."
   },
   {
     "vol": 18,
+    "endVol": 21,
     "title": "Arco de Fantasía: Travesía a Elfhelm",
+    "themes": [
+      "Memoria",
+      "Refugio",
+      "Verdad"
+    ],
     "desc": "El viaje marítimo hacia la isla de los elfos, la historia de Rickert en Falconia y la entrada al Corredor de los Sueños."
   }
 ]

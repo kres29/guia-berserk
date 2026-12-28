@@ -332,12 +332,24 @@
     saveGroup(group);
   }
 
+  function getVisibleCharacterUpdates(char) {
+    return (char.updates || [])
+      .filter(u => Number(u.fromVol) <= currentVol)
+      .sort((a, b) => Number(a.fromVol) - Number(b.fromVol));
+  }
+
   function getCharacterUpdate(char) {
-    let active = null;
-    for (const u of (char.updates || [])) {
-      if (Number(u.fromVol) <= currentVol) active = u;
-    }
-    return active;
+    const visible = getVisibleCharacterUpdates(char);
+    return visible.length ? visible[visible.length - 1] : null;
+  }
+
+  function renderParagraphs(text) {
+    return String(text || "")
+      .split(/\n{2,}/)
+      .map(p => p.trim())
+      .filter(Boolean)
+      .map(p => `<p>${escapeHtml(p)}</p>`)
+      .join("");
   }
 
   function renderGroupBar() {
@@ -402,10 +414,11 @@
     const unit = getUnitLabel();
     const list = characters.filter(c => {
       if (Number(c.introVol) > currentVol) return false;
-      const upd = getCharacterUpdate(c);
-      if (!upd) return false;
+      const visible = getVisibleCharacterUpdates(c);
+      if (!visible.length) return false;
       if (!q) return true;
-      return normalize(`${c.name} ${c.aliases || ""} ${c.faction || ""} ${upd.text}`).includes(q);
+      const allUpdatesText = visible.map(u => u.text).join(" ");
+      return normalize(`${c.name} ${c.aliases || ""} ${c.faction || ""} ${allUpdatesText}`).includes(q);
     });
 
     if (!list.length) {
@@ -414,11 +427,23 @@
     }
 
     contentAreaEl.innerHTML = `<div class="grid">${list.map(c => {
-      const upd = getCharacterUpdate(c);
+      const visible = getVisibleCharacterUpdates(c);
+      const upd = visible[visible.length - 1];
+      const earlier = visible.slice(0, -1);
       const portraitSrc = portraits[c.name];
       const avatarHtml = portraitSrc
         ? `<img class="portrait" src="${portraitSrc}" alt="Retrato de ${escapeHtml(c.name)}" loading="lazy" />`
         : `<div class="portrait-placeholder">${escapeHtml(String(c.name || "?").charAt(0))}</div>`;
+      const historyHtml = earlier.length
+        ? `
+          <details class="char-history">
+            <summary>Ver evolución anterior (${earlier.length} ${earlier.length === 1 ? "hito" : "hitos"} · ${escapeHtml(unit)} ${earlier[0].fromVol}–${earlier[earlier.length - 1].fromVol})</summary>
+            <ul class="char-history-list">
+              ${earlier.map(u => `<li><span class="history-vol">${escapeHtml(unit)} ${u.fromVol}</span> ${escapeHtml(u.text)}</li>`).join("")}
+            </ul>
+          </details>
+        `
+        : "";
       return `
         <article class="card">
           <div class="card-top">
@@ -433,6 +458,7 @@
           </div>
           <div class="aliases">${escapeHtml(c.aliases || "")}</div>
           <p>${escapeHtml(upd.text)}</p>
+          ${historyHtml}
         </article>
       `;
     }).join("")}</div>`;
@@ -456,7 +482,7 @@
       <article class="list-card">
         <div class="list-meta">${escapeHtml(getUnitLabel())} ${v.volume}</div>
         <h3>${escapeHtml(v.title)}</h3>
-        <p>${escapeHtml(v.summary)}</p>
+        <div class="summary-body">${renderParagraphs(v.summary)}</div>
         <details class="md-details" data-md-vol="${v.volume}">
           <summary>Ver ficha editorial en Markdown (${escapeHtml(v.markdownFile || `volumes/${String(v.volume).padStart(2, "0")}.md`)})</summary>
           <div class="md-body">Cargando apuntes…</div>
@@ -477,9 +503,10 @@
   }
 
   function renderArcs(q) {
+    const unit = getUnitLabel();
     const list = arcs
       .filter(a => Number(a.vol) <= currentVol)
-      .filter(a => !q || normalize(`${a.title} ${a.desc}`).includes(q))
+      .filter(a => !q || normalize(`${a.title} ${a.desc} ${(a.themes || []).join(" ")}`).includes(q))
       .reverse();
 
     if (!list.length) {
@@ -487,39 +514,54 @@
       return;
     }
 
-    contentAreaEl.innerHTML = list.map(a => `
-      <article class="list-card">
-        <div class="list-meta">Inicio en ${escapeHtml(getUnitLabel())} ${a.vol}</div>
-        <h3>${escapeHtml(a.title)}</h3>
-        <p>${escapeHtml(a.desc)}</p>
-      </article>
-    `).join("");
+    contentAreaEl.innerHTML = list.map(a => {
+      const rangeLabel = a.endVol && Number(a.endVol) <= currentVol && Number(a.endVol) > Number(a.vol)
+        ? `${unit}s ${a.vol}–${a.endVol}`
+        : `Inicio en ${unit} ${a.vol}`;
+      const themesHtml = Array.isArray(a.themes) && a.themes.length
+        ? `<div class="theme-tags">${a.themes.map(t => `<span class="theme-chip">${escapeHtml(t)}</span>`).join("")}</div>`
+        : "";
+      return `
+        <article class="list-card">
+          <div class="list-meta">${escapeHtml(rangeLabel)}</div>
+          <h3>${escapeHtml(a.title)}</h3>
+          ${themesHtml}
+          <div class="summary-body">${renderParagraphs(a.desc)}</div>
+        </article>
+      `;
+    }).join("");
   }
 
   function renderMoments(q) {
-    const allMoments = [];
+    const unit = getUnitLabel();
+    const groups = [];
     for (const v of volumes) {
-      if (Number(v.volume) > currentVol) continue;
-      for (const m of (v.moments || [])) {
-        allMoments.push({ vol: Number(v.volume), title: m.title, desc: m.desc });
+      const volNum = Number(v.volume);
+      if (volNum > currentVol) continue;
+      const items = (v.moments || [])
+        .filter(m => !q || normalize(`${m.title} ${m.desc} ${volNum} ${v.title}`).includes(q));
+      if (items.length) {
+        groups.push({ volume: volNum, title: v.title, items });
       }
     }
+    groups.reverse();
 
-    const list = allMoments
-      .filter(m => !q || normalize(`${m.title} ${m.desc} ${m.vol}`).includes(q))
-      .reverse();
-
-    if (!list.length) {
+    if (!groups.length) {
       contentAreaEl.innerHTML = `<div class="empty">No hay momentos destacados que coincidan.</div>`;
       return;
     }
 
-    contentAreaEl.innerHTML = list.map(m => `
-      <article class="list-card">
-        <div class="list-meta">${escapeHtml(getUnitLabel())} ${m.vol}</div>
-        <h3>${escapeHtml(m.title)}</h3>
-        <p>${escapeHtml(m.desc)}</p>
-      </article>
+    contentAreaEl.innerHTML = groups.map(g => `
+      <section class="moments-group">
+        <h3 class="moments-group-title">${escapeHtml(g.title || `${unit} ${g.volume}`)}</h3>
+        ${g.items.map(m => `
+          <article class="list-card">
+            <div class="list-meta">${escapeHtml(unit)} ${g.volume}</div>
+            <h3>${escapeHtml(m.title)}</h3>
+            <p>${escapeHtml(m.desc)}</p>
+          </article>
+        `).join("")}
+      </section>
     `).join("");
   }
 

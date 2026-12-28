@@ -2,14 +2,27 @@
   "bookId": "berserk-maximum",
   "volume": 7,
   "title": "Vol. 7 (JP 13–14) — El Eclipse (final) y La Matadragones",
-  "summary": "En el clímax del Eclipse, Griffith renace como Femto. Guts pierde su brazo izquierdo y su ojo derecho intentando salvar a Casca, pero ambos sobreviven gracias a la intervención del Caballero de la Calavera. Con la mente de Casca destrozada por el trauma, Guts deja a su cuidado a Rickert, Godo y Erica, toma la Matadragones y parte en su cacería.",
+  "summary": "El Eclipse alcanza su clímax brutal: Griffith renace como Femto, el quinto miembro de la Mano de Dios, y la Banda del Halcón cae bajo el asedio de los Apóstoles. Guts pierde su brazo izquierdo y su ojo derecho luchando hasta el límite para llegar junto a Casca, y ambos sobreviven milagrosamente gracias a la irrupción del Caballero de la Calavera.\n\nDe vuelta al mundo humano, la mente de Casca queda rota por el trauma y ambos llevan la Marca del Sacrificio, condenados a atraer criaturas nocturnas cada noche. Guts deja a Casca al cuidado de Rickert, Godo y Erica en la cabaña de la montaña, empuña la gigantesca Matadragones y parte en solitario para dar caza a los Apóstoles, enlazando directamente con el Tomo 1.",
   "moments": [
     {
       "title": "La supervivencia al Eclipse",
       "desc": "Guts rompe su propia muñeca para intentar llegar hasta Griffith y Casca. El Caballero de la Calavera los rescata del abismo."
+    },
+    {
+      "title": "El despertar en la cabaña de Godo",
+      "desc": "El doloroso contraste entre la calma de la montaña y la mente fragmentada de Casca tras la tragedia."
+    },
+    {
+      "title": "La primera vez que Guts empuña la Matadragones",
+      "desc": "El cierre del círculo con el Tomo 1: Guts abandona el pasado para convertirse en el Espadachín Negro."
     }
   ],
   "charactersIntro": [],
   "arcStarts": [],
-  "markdownFile": "content/volumes/07.md"
+  "markdownFile": "content/volumes/07.md",
+  "questions": [
+    "¿Cómo conecta ahora el comportamiento de Guts en el Tomo 1 con lo que acabamos de leer en el 7?",
+    "¿Qué papel crees que jugará el Caballero de la Calavera a partir de ahora?",
+    "Con la Edad de Oro cerrada, ¿qué esperas del viaje que empieza?"
+  ]
 }
