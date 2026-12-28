@@ -407,17 +407,10 @@
   }
 
   function updateBanner() {
-    const volObj = volumeMap[currentVol];
     const total = getTotalVolumes();
-    const pct = Math.round((currentVol / Math.max(1, total)) * 100);
-    const label = volObj ? volObj.title : `${getUnitLabel()} ${currentVol}`;
-    statusBannerEl.innerHTML = `
-      <div class="banner-top">
-        <span class="banner-text">Sin spoilers hasta <strong>${escapeHtml(label)}</strong></span>
-        <span class="banner-pct">${currentVol}/${total} · ${pct}%</span>
-      </div>
-      <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>
-    `;
+    if (statusBannerEl) {
+      statusBannerEl.innerHTML = "";
+    }
     prevVolBtn.disabled = syncBusy || currentVol <= 1;
     nextVolBtn.disabled = syncBusy || currentVol >= total;
   }
@@ -490,28 +483,7 @@
       return;
     }
 
-    const timelineSteps = [
-      { minVol: 2, badge: "Pasado", label: "Infancia de Guts y unión a la Banda del Halcón (T2–T3)" },
-      { minVol: 4, badge: "Pasado", label: "Guerra de los Cien Años, Doldrey y caída del Halcón (T4–T5)" },
-      { minVol: 6, badge: "Pasado", label: "El Eclipse y nacimiento de Femto (T6–T7)" },
-      { minVol: 1, badge: "Presente", label: "El Espadachín Negro y el Conde (T1–T2)" },
-      { minVol: 8, badge: "Presente", label: "Los Niños Perdidos y la Torre de la Condena (T8–T11)" },
-      { minVol: 12, badge: "Presente", label: "El viaje con Schierke y la Armadura Berserker (T12–T13)" },
-      { minVol: 14, badge: "Presente", label: "Guerra Kushan, Fantasía y travesía a Elfhelm (T14–T21)" }
-    ].filter(s => currentVol >= s.minVol);
-
-    const timelineHtml = timelineSteps.length > 1
-      ? `
-        <details class="timeline-details">
-          <summary>Orden cronológico hasta ${escapeHtml(getUnitLabel())} ${currentVol}</summary>
-          <ol class="timeline-list">
-            ${timelineSteps.map(s => `<li><span class="timeline-tag">${escapeHtml(s.badge)}</span> ${escapeHtml(s.label)}</li>`).join("")}
-          </ol>
-        </details>
-      `
-      : "";
-
-    contentAreaEl.innerHTML = timelineHtml + list.map(v => `
+    contentAreaEl.innerHTML = list.map(v => `
       <article class="list-card">
         <div class="list-meta">${escapeHtml(getUnitLabel())} ${v.volume}</div>
         <h3>${escapeHtml(v.title)}</h3>
