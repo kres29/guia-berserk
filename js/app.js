@@ -1,0 +1,764 @@
+/**
+ * Aplicación principal de guía de lectura sin spoilers y notas compartidas (SPEC-01).
+ */
+(function () {
+  const { escapeHtml, renderMarkdown } = window.ClubMarkdown;
+
+  let club = null;
+  let characters = [];
+  let arcs = [];
+  let portraits = {};
+  let volumes = [];
+  let volumeMap = {};
+  let loadVolumeMarkdown = async () => "";
+  let syncClient = null;
+
+  let STORAGE_KEY = "";
+  let NOTES_KEY = "";
+  let USER_KEY = "";
+  let GROUP_KEY = "";
+
+  let currentVol = 1;
+  let currentTab = "characters";
+  let syncBusy = false;
+  let syncStatusMessage = "";
+  let syncConnected = false;
+
+  const volSelectEl = document.getElementById("volSelect");
+  const prevVolBtn = document.getElementById("prevVol");
+  const nextVolBtn = document.getElementById("nextVol");
+  const searchInputEl = document.getElementById("searchInput");
+  const statusBannerEl = document.getElementById("statusBanner");
+  const contentAreaEl = document.getElementById("contentArea");
+  const groupBarEl = document.getElementById("groupBar");
+  const syncBarEl = document.getElementById("syncBar");
+  const toastEl = document.getElementById("toast");
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  function normalize(str) {
+    return String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function getUnitLabel() {
+    return (club && club.unitLabel) || "Tomo";
+  }
+
+  function getTotalVolumes() {
+    return volumes.length || (club && Number(club.totalVolumes)) || 1;
+  }
+
+  function getAllowedReaders() {
+    const group = loadGroup();
+    const names = group.map(g => String(g.name || "").trim()).filter(Boolean);
+    if (names.length) return names;
+    return ((club && club.defaultGroup) || []).map(g => g.name).filter(Boolean);
+  }
+
+  function hasSelectedUser() {
+    const saved = String(localStorage.getItem(USER_KEY) || "").trim();
+    if (!saved) return false;
+    return getAllowedReaders().some(n => normalize(n) === normalize(saved));
+  }
+
+  function getUserName() {
+    const saved = String(localStorage.getItem(USER_KEY) || "").trim();
+    const allowed = getAllowedReaders();
+    const matched = allowed.find(n => normalize(n) === normalize(saved));
+    if (matched) return matched;
+    return allowed[0] || "Lector";
+  }
+
+  function setUserName(name) {
+    const allowed = getAllowedReaders();
+    const matched = allowed.find(n => normalize(n) === normalize(name));
+    if (!matched) return false;
+    localStorage.setItem(USER_KEY, matched);
+    return true;
+  }
+
+  function loadGroup(seedGroup) {
+    try {
+      const raw = localStorage.getItem(GROUP_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    } catch (_) {}
+    if (seedGroup && Array.isArray(seedGroup.grupo) && seedGroup.grupo.length) {
+      return seedGroup.grupo.map(g => ({ name: g.name, vol: Number(g.vol) || 1 }));
+    }
+    return ((club && club.defaultGroup) || []).map(g => ({ name: g.name, vol: Number(g.vol) || 1 }));
+  }
+
+  function saveGroup(group) {
+    localStorage.setItem(GROUP_KEY, JSON.stringify(group));
+  }
+
+  function normalizeNote(raw) {
+    const vol = Math.max(1, Number(raw.volume !== undefined ? raw.volume : raw.vol) || 1);
+    const spoilerUpTo = Math.max(vol, Number(raw.spoilerUpTo) || vol);
+    return {
+      id: String(raw.id || ("note_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6))),
+      user: String(raw.user || raw.authorName || "Anónimo").trim(),
+      volume: vol,
+      spoilerUpTo,
+      ref: String(raw.ref !== undefined ? raw.ref : (raw.chapter_or_page || "")).trim(),
+      title: String(raw.title || "").trim(),
+      text: String(raw.text !== undefined ? raw.text : (raw.body || "")).trim(),
+      createdAt: raw.createdAt || raw.updatedAt || new Date().toISOString()
+    };
+  }
+
+  function loadNotes() {
+    try {
+      const raw = localStorage.getItem(NOTES_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.map(normalizeNote) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveNotes(notes) {
+    localStorage.setItem(NOTES_KEY, JSON.stringify(notes.map(normalizeNote)));
+  }
+
+  function isNoteSpoilerLocked(note) {
+    const gate = Math.max(Number(note.spoilerUpTo) || 0, Number(note.volume) || 0);
+    return gate > currentVol;
+  }
+
+  function formatDate(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("es-ES", { day: "2-digit", month: "short" });
+  }
+
+  function setSyncBusy(busy, message = "") {
+    syncBusy = busy;
+    syncStatusMessage = busy ? message : syncStatusMessage;
+    volSelectEl.disabled = busy;
+    prevVolBtn.disabled = busy || currentVol <= 1;
+    nextVolBtn.disabled = busy || currentVol >= getTotalVolumes();
+    renderSyncBar();
+  }
+
+  async function syncNotesFromCloud(silent = false) {
+    if (!syncClient || !syncClient.getConfigStatus().ok || !syncClient.getToken() || syncBusy) return;
+    setSyncBusy(true, "Sincronizando notas…");
+    try {
+      const data = await syncClient.fetchNotes();
+      if (Array.isArray(data.group) && data.group.length) {
+        saveGroup(data.group.map(g => ({ name: g.name, vol: Math.max(1, Number(g.vol) || 1) })));
+        renderGroupBar();
+      }
+      if (Array.isArray(data.notes)) {
+        saveNotes(data.notes);
+      }
+      syncConnected = true;
+      syncStatusMessage = `${loadNotes().length} notas`;
+      if (!silent) showToast("Notas sincronizadas con Google Sheets");
+      renderContent();
+    } catch (err) {
+      syncConnected = false;
+      syncStatusMessage = err.code === "INVALID_TOKEN"
+        ? "CLUB_TOKEN inválido. Vuelve a introducirlo."
+        : `Sin conexión: ${err.message}`;
+      if (!silent || err.code === "INVALID_TOKEN") {
+        showToast(err.message);
+      }
+    } finally {
+      setSyncBusy(false);
+    }
+  }
+
+  async function pingCloud() {
+    if (!syncClient || syncBusy) return;
+    setSyncBusy(true, "Probando conexión…");
+    try {
+      const res = await syncClient.ping();
+      syncConnected = true;
+      syncStatusMessage = `Conexión OK (${res.notesCount ?? loadNotes().length} notas)`;
+      showToast("Conexión verificada con Apps Script");
+    } catch (err) {
+      syncConnected = false;
+      syncStatusMessage = err.message;
+      showToast(err.message);
+    } finally {
+      setSyncBusy(false);
+    }
+  }
+
+  function renderSyncBar() {
+    if (!syncClient) return;
+    const cfg = syncClient.getConfigStatus();
+    const token = syncClient.getToken();
+    const selected = hasSelectedUser();
+    const activeUser = getUserName();
+    const allowed = getAllowedReaders();
+
+    if (!cfg.ok) {
+      const reason = cfg.missingFile
+        ? "No se encontró <strong>config.local.js</strong>."
+        : "Revisa <strong>WEB_APP_URL</strong> en <code>config.local.js</code>.";
+      syncBarEl.innerHTML = `
+        <div class="sync-row">
+          <span class="sync-status">Modo local: ${reason}</span>
+        </div>
+      `;
+      return;
+    }
+
+    if (!token) {
+      syncBarEl.innerHTML = `
+        <div class="sync-row">
+          <span class="sync-status">${syncStatusMessage ? escapeHtml(syncStatusMessage) : "Introduce el CLUB_TOKEN del grupo o abre el enlace mágico <code>#token=...</code>:"}</span>
+          <form id="tokenForm" class="token-form">
+            <input id="clubTokenInput" type="password" placeholder="CLUB_TOKEN" autocomplete="off" required />
+            <button type="submit" class="sync-btn primary">Guardar token</button>
+          </form>
+        </div>
+      `;
+      document.getElementById("tokenForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const val = document.getElementById("clubTokenInput").value.trim();
+        if (!val) return;
+        syncClient.setToken(val);
+        syncStatusMessage = "Token guardado. Elige quién eres:";
+        renderSyncBar();
+        await syncNotesFromCloud(true);
+      });
+      return;
+    }
+
+    if (!selected) {
+      syncBarEl.innerHTML = `
+        <div class="sync-row">
+          <span class="sync-status">¿Quién eres? Elige tu lector para guardar el acceso en este dispositivo:</span>
+          <div class="sync-controls">
+            ${allowed.map(name => `
+              <button type="button" class="sync-btn reader-pick-btn" data-pick-reader="${escapeHtml(name)}">${escapeHtml(name)}</button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      syncBarEl.querySelectorAll("[data-pick-reader]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = btn.dataset.pickReader;
+          if (!setUserName(picked)) return;
+          const group = loadGroup();
+          const reader = group.find(g => normalize(g.name) === normalize(picked));
+          if (reader) {
+            currentVol = Math.min(getTotalVolumes(), Math.max(1, Number(reader.vol) || 1));
+            localStorage.setItem(STORAGE_KEY, String(currentVol));
+            volSelectEl.value = String(currentVol);
+          }
+          renderSyncBar();
+          renderGroupBar();
+          updateBanner();
+          renderContent();
+          showToast(`Sesión guardada como ${picked}`);
+        });
+      });
+      return;
+    }
+
+    syncBarEl.innerHTML = `
+      <div class="sync-row">
+        <span class="sync-status">
+          <span class="status-dot ${syncConnected ? "ok" : ""}"></span>
+          Conectado como <strong>${escapeHtml(activeUser)}</strong>${syncStatusMessage ? ` · ${escapeHtml(syncStatusMessage)}` : ""}
+        </span>
+        <div class="sync-controls">
+          <button type="button" class="sync-btn" id="refreshCloudBtn" ${syncBusy ? "disabled" : ""}>Sincronizar</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("refreshCloudBtn").addEventListener("click", () => syncNotesFromCloud(false));
+  }
+
+  function ensureCurrentUserInGroup(name, vol) {
+    const group = loadGroup();
+    const idx = group.findIndex(g => normalize(g.name) === normalize(name));
+    if (idx >= 0) {
+      group[idx].name = name;
+      group[idx].vol = vol;
+    } else {
+      group.push({ name, vol });
+    }
+    saveGroup(group);
+  }
+
+  function getCharacterUpdate(char) {
+    let active = null;
+    for (const u of (char.updates || [])) {
+      if (Number(u.fromVol) <= currentVol) active = u;
+    }
+    return active;
+  }
+
+  function renderGroupBar() {
+    const group = loadGroup();
+    const activeName = getUserName();
+    const unit = getUnitLabel();
+    const unitShort = unit.charAt(0).toUpperCase();
+
+    groupBarEl.innerHTML = `
+      <span class="group-title">Grupo:</span>
+      ${group.map((r) => {
+        const isMe = normalize(r.name) === normalize(activeName);
+        return `
+          <div class="reader-pill ${isMe ? "active-reader" : ""}" data-reader-name="${escapeHtml(r.name)}">
+            <span class="reader-name" title="Ver guía hasta el ${escapeHtml(unit.toLowerCase())} de ${escapeHtml(r.name)}">${escapeHtml(r.name)}</span>
+            <button type="button" class="reader-step" data-delta="-1" aria-label="Bajar ${escapeHtml(unit.toLowerCase())}" ${isMe ? "" : "disabled"}>−</button>
+            <span class="reader-vol">${escapeHtml(unitShort)}${r.vol}</span>
+            <button type="button" class="reader-step" data-delta="1" aria-label="Subir ${escapeHtml(unit.toLowerCase())}" ${isMe ? "" : "disabled"}>+</button>
+          </div>
+        `;
+      }).join("")}
+    `;
+
+    groupBarEl.querySelectorAll(".reader-name").forEach(el => {
+      el.addEventListener("click", () => {
+        const pill = el.closest(".reader-pill");
+        const name = pill ? pill.dataset.readerName : "";
+        const reader = group.find(g => g.name === name);
+        if (!reader) return;
+        currentVol = Math.min(getTotalVolumes(), Math.max(1, Number(reader.vol) || 1));
+        localStorage.setItem(STORAGE_KEY, String(currentVol));
+        volSelectEl.value = String(currentVol);
+        renderSyncBar();
+        renderGroupBar();
+        updateBanner();
+        renderContent();
+        showToast(`Vista filtrada hasta el ${unit.toLowerCase()} de ${reader.name} (${unitShort}${currentVol})`);
+      });
+    });
+
+    groupBarEl.querySelectorAll(".reader-step").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const delta = Number(btn.dataset.delta);
+        const nextVol = Math.min(getTotalVolumes(), Math.max(1, currentVol + delta));
+        if (nextVol === currentVol) return;
+        volSelectEl.value = String(nextVol);
+        volSelectEl.dispatchEvent(new Event("change"));
+      });
+    });
+  }
+
+  function updateBanner() {
+    const volObj = volumeMap[currentVol];
+    const label = volObj ? volObj.title : `${getUnitLabel()} ${currentVol}`;
+    statusBannerEl.innerHTML = `Mostrando información sin spoilers hasta <strong>${escapeHtml(label)}</strong>.`;
+    prevVolBtn.disabled = syncBusy || currentVol <= 1;
+    nextVolBtn.disabled = syncBusy || currentVol >= getTotalVolumes();
+  }
+
+  function renderCharacters(q) {
+    const unit = getUnitLabel();
+    const list = characters.filter(c => {
+      if (Number(c.introVol) > currentVol) return false;
+      const upd = getCharacterUpdate(c);
+      if (!upd) return false;
+      if (!q) return true;
+      return normalize(`${c.name} ${c.aliases || ""} ${c.faction || ""} ${upd.text}`).includes(q);
+    });
+
+    if (!list.length) {
+      contentAreaEl.innerHTML = `<div class="empty">No hay personajes visibles hasta el ${escapeHtml(unit)} ${currentVol} que coincidan con la búsqueda.</div>`;
+      return;
+    }
+
+    contentAreaEl.innerHTML = `<div class="grid">${list.map(c => {
+      const upd = getCharacterUpdate(c);
+      const portraitSrc = portraits[c.name];
+      const avatarHtml = portraitSrc
+        ? `<img class="portrait" src="${portraitSrc}" alt="Retrato de ${escapeHtml(c.name)}" loading="lazy" />`
+        : `<div class="portrait-placeholder">${escapeHtml(String(c.name || "?").charAt(0))}</div>`;
+      return `
+        <article class="card">
+          <div class="card-top">
+            ${avatarHtml}
+            <div class="card-title-group">
+              <div class="card-header">
+                <h3>${escapeHtml(c.name)}</h3>
+                <span class="badge">Desde ${escapeHtml(unit)} ${c.introVol}</span>
+              </div>
+              <div class="faction-tag">${escapeHtml(c.faction || "Personaje")}</div>
+            </div>
+          </div>
+          <div class="aliases">${escapeHtml(c.aliases || "")}</div>
+          <p>${escapeHtml(upd.text)}</p>
+        </article>
+      `;
+    }).join("")}</div>`;
+  }
+
+  function renderSummaries(q) {
+    const list = volumes
+      .filter(v => Number(v.volume) <= currentVol)
+      .filter(v => {
+        if (!q) return true;
+        return normalize(`${v.title} ${v.summary} ${(v.moments || []).map(m => m.title).join(" ")}`).includes(q);
+      })
+      .reverse();
+
+    if (!list.length) {
+      contentAreaEl.innerHTML = `<div class="empty">No hay resúmenes que coincidan.</div>`;
+      return;
+    }
+
+    contentAreaEl.innerHTML = list.map(v => `
+      <article class="list-card">
+        <div class="list-meta">${escapeHtml(getUnitLabel())} ${v.volume}</div>
+        <h3>${escapeHtml(v.title)}</h3>
+        <p>${escapeHtml(v.summary)}</p>
+        <details class="md-details" data-md-vol="${v.volume}">
+          <summary>Ver ficha editorial en Markdown (${escapeHtml(v.markdownFile || `volumes/${String(v.volume).padStart(2, "0")}.md`)})</summary>
+          <div class="md-body">Cargando apuntes…</div>
+        </details>
+      </article>
+    `).join("");
+
+    contentAreaEl.querySelectorAll(".md-details").forEach(details => {
+      details.addEventListener("toggle", async () => {
+        if (!details.open || details.dataset.loaded === "1") return;
+        const bodyEl = details.querySelector(".md-body");
+        const volNum = Number(details.dataset.mdVol);
+        const md = await loadVolumeMarkdown(volNum);
+        bodyEl.innerHTML = md ? renderMarkdown(md) : `<p class="muted">Sin apuntes Markdown disponibles.</p>`;
+        details.dataset.loaded = "1";
+      });
+    });
+  }
+
+  function renderArcs(q) {
+    const list = arcs
+      .filter(a => Number(a.vol) <= currentVol)
+      .filter(a => !q || normalize(`${a.title} ${a.desc}`).includes(q))
+      .reverse();
+
+    if (!list.length) {
+      contentAreaEl.innerHTML = `<div class="empty">No hay arcos que coincidan.</div>`;
+      return;
+    }
+
+    contentAreaEl.innerHTML = list.map(a => `
+      <article class="list-card">
+        <div class="list-meta">Inicio en ${escapeHtml(getUnitLabel())} ${a.vol}</div>
+        <h3>${escapeHtml(a.title)}</h3>
+        <p>${escapeHtml(a.desc)}</p>
+      </article>
+    `).join("");
+  }
+
+  function renderMoments(q) {
+    const allMoments = [];
+    for (const v of volumes) {
+      if (Number(v.volume) > currentVol) continue;
+      for (const m of (v.moments || [])) {
+        allMoments.push({ vol: Number(v.volume), title: m.title, desc: m.desc });
+      }
+    }
+
+    const list = allMoments
+      .filter(m => !q || normalize(`${m.title} ${m.desc} ${m.vol}`).includes(q))
+      .reverse();
+
+    if (!list.length) {
+      contentAreaEl.innerHTML = `<div class="empty">No hay momentos destacados que coincidan.</div>`;
+      return;
+    }
+
+    contentAreaEl.innerHTML = list.map(m => `
+      <article class="list-card">
+        <div class="list-meta">${escapeHtml(getUnitLabel())} ${m.vol}</div>
+        <h3>${escapeHtml(m.title)}</h3>
+        <p>${escapeHtml(m.desc)}</p>
+      </article>
+    `).join("");
+  }
+
+  function renderNotes(q) {
+    const notes = loadNotes();
+    const activeUser = getUserName();
+    const unit = getUnitLabel();
+    const total = getTotalVolumes();
+
+    const options = [];
+    for (let i = 1; i <= total; i++) {
+      options.push(`<option value="${i}" ${i === currentVol ? "selected" : ""}>${escapeHtml(unit)} ${i}</option>`);
+    }
+
+    const formHtml = `
+      <form id="noteForm" class="note-form">
+        <div class="note-row note-row-2">
+          <div class="note-field">
+            <label for="noteUser">Lector</label>
+            <input class="input-field" id="noteUser" type="text" value="${escapeHtml(activeUser)}" readonly />
+          </div>
+          <div class="note-field">
+            <label for="noteVolume">${escapeHtml(unit)} de la nota</label>
+            <select class="input-field" id="noteVolume">${options.join("")}</select>
+          </div>
+        </div>
+        <div class="note-row note-row-2">
+          <div class="note-field">
+            <label for="noteTitle">Título o viñeta (opcional)</label>
+            <input class="input-field" id="noteTitle" type="text" maxlength="140" placeholder="Ej. Duelo en la nieve" />
+          </div>
+          <div class="note-field">
+            <label for="noteRef">Capítulo / pág. (opcional)</label>
+            <input class="input-field" id="noteRef" type="text" maxlength="80" placeholder="Ej. Cap. 42, p. 118" />
+          </div>
+        </div>
+        <div class="note-field">
+          <label for="noteText">Comentario o teoría</label>
+          <textarea class="input-field" id="noteText" rows="3" placeholder="Impresiones, teorías o detalles que quieras comentar sin spoilear a quien va más atrás..." required></textarea>
+        </div>
+        <div class="note-toolbar">
+          <span class="subtitle">${syncClient && syncClient.getToken() && syncClient.getConfigStatus().ok ? "Se guardará en local y en Google Sheets." : "Sin CLUB_TOKEN: se guardará solo en este navegador."}</span>
+          <div class="note-actions">
+            <button type="submit" class="action-btn primary" ${syncBusy ? "disabled" : ""}>Publicar nota</button>
+          </div>
+        </div>
+      </form>
+    `;
+
+    const filtered = notes
+      .filter(n => {
+        if (!q) return true;
+        if (isNoteSpoilerLocked(n)) {
+          return normalize(`${unit} ${n.spoilerUpTo} bloqueada ${n.user}`).includes(q);
+        }
+        return normalize(`${n.user} ${n.title} ${n.ref} ${n.text} ${n.volume}`).includes(q);
+      })
+      .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+
+    const listHtml = filtered.length
+      ? filtered.map(n => {
+          const gate = Math.max(n.spoilerUpTo, n.volume);
+          if (isNoteSpoilerLocked(n)) {
+            return `
+              <article class="list-card locked-card">
+                <div class="list-meta">Bloqueada · Spoiler hasta ${escapeHtml(unit)} ${gate}</div>
+                <h3>Nota protegida (${escapeHtml(unit)} ${gate})</h3>
+                <p style="color:var(--muted);">Autor: ${escapeHtml(n.user)}. Sube tu progreso hasta el ${escapeHtml(unit.toLowerCase())} ${gate} para leerla.</p>
+              </article>
+            `;
+          }
+          return `
+            <article class="list-card">
+              <div class="note-card-header">
+                <div class="list-meta">${escapeHtml(unit)} ${n.volume}${n.ref ? ` · ${escapeHtml(n.ref)}` : ""}${n.spoilerUpTo > n.volume ? ` · Spoiler hasta ${n.spoilerUpTo}` : ""}${n.createdAt ? ` · ${escapeHtml(formatDate(n.createdAt))}` : ""}</div>
+                <span class="author-badge">${escapeHtml(n.user)}</span>
+              </div>
+              ${n.title ? `<h3>${escapeHtml(n.title)}</h3>` : ""}
+              <p>${escapeHtml(n.text)}</p>
+            </article>
+          `;
+        }).join("")
+      : `<div class="empty">Aún no hay notas que coincidan. ¡Sé el primero en añadir una!</div>`;
+
+    contentAreaEl.innerHTML = formHtml + listHtml;
+
+    const noteVolEl = document.getElementById("noteVolume");
+
+    document.getElementById("noteForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const user = getUserName();
+      const volume = Math.max(1, Number(noteVolEl.value) || currentVol);
+      const spoilerUpTo = volume;
+      const title = document.getElementById("noteTitle").value.trim();
+      const ref = document.getElementById("noteRef").value.trim();
+      const text = document.getElementById("noteText").value.trim();
+      if (!text && !title) return;
+
+      setUserName(user);
+      ensureCurrentUserInGroup(user, currentVol);
+      renderGroupBar();
+      renderSyncBar();
+
+      const note = normalizeNote({
+        id: "note_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        user,
+        volume,
+        spoilerUpTo,
+        title,
+        ref,
+        text,
+        createdAt: new Date().toISOString()
+      });
+
+      const localNotes = loadNotes();
+      localNotes.push(note);
+      saveNotes(localNotes);
+      renderContent();
+
+      if (syncClient && syncClient.getConfigStatus().ok && syncClient.getToken()) {
+        setSyncBusy(true, "Guardando nota en Sheets…");
+        try {
+          const data = await syncClient.saveNote(note);
+          if (Array.isArray(data.notes)) {
+            saveNotes(data.notes);
+          }
+          syncConnected = true;
+          syncStatusMessage = `Conectado · ${loadNotes().length} notas`;
+          showToast("Nota publicada en Google Sheets");
+          renderContent();
+        } catch (err) {
+          syncConnected = false;
+          syncStatusMessage = err.message;
+          showToast(`Guardada en local; error en Sheets: ${err.message}`);
+        } finally {
+          setSyncBusy(false);
+        }
+      } else {
+        showToast("Nota guardada en este navegador");
+      }
+    });
+  }
+
+  function renderContent() {
+    const q = normalize(searchInputEl.value.trim());
+    if (currentTab === "characters") return renderCharacters(q);
+    if (currentTab === "summaries") return renderSummaries(q);
+    if (currentTab === "arcs") return renderArcs(q);
+    if (currentTab === "moments") return renderMoments(q);
+    if (currentTab === "notes") return renderNotes(q);
+  }
+
+  function initVolumeSelector() {
+    volSelectEl.innerHTML = volumes
+      .map(v => `<option value="${v.volume}">${escapeHtml(v.title)}</option>`)
+      .join("");
+    volSelectEl.value = String(currentVol);
+  }
+
+  function bindGlobalEvents() {
+    volSelectEl.addEventListener("change", async () => {
+      currentVol = Math.min(getTotalVolumes(), Math.max(1, Number(volSelectEl.value) || 1));
+      localStorage.setItem(STORAGE_KEY, String(currentVol));
+      const user = getUserName();
+      ensureCurrentUserInGroup(user, currentVol);
+      renderGroupBar();
+      updateBanner();
+      renderContent();
+
+      if (syncClient && syncClient.getConfigStatus().ok && syncClient.getToken()) {
+        try {
+          const data = await syncClient.setVol(user, currentVol);
+          if (Array.isArray(data.group) && data.group.length) {
+            saveGroup(data.group.map(g => ({ name: g.name, vol: Math.max(1, Number(g.vol) || 1) })));
+            renderGroupBar();
+          }
+        } catch (_) {}
+      }
+    });
+
+    prevVolBtn.addEventListener("click", () => {
+      if (currentVol > 1) {
+        volSelectEl.value = String(currentVol - 1);
+        volSelectEl.dispatchEvent(new Event("change"));
+      }
+    });
+
+    nextVolBtn.addEventListener("click", () => {
+      if (currentVol < getTotalVolumes()) {
+        volSelectEl.value = String(currentVol + 1);
+        volSelectEl.dispatchEvent(new Event("change"));
+      }
+    });
+
+    searchInputEl.addEventListener("input", renderContent);
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        renderContent();
+        if (window.innerWidth < 780) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    });
+  }
+
+  async function boot() {
+    try {
+      const data = await window.ClubContentLoader.loadClubData();
+      club = data.club;
+      characters = data.characters;
+      arcs = data.arcs;
+      portraits = data.portraits;
+      volumes = data.volumes;
+      loadVolumeMarkdown = data.loadVolumeMarkdown;
+
+      volumeMap = {};
+      for (const v of volumes) volumeMap[Number(v.volume)] = v;
+
+      const prefix = club.storagePrefix || club.bookId || "reading_club";
+      STORAGE_KEY = `${prefix}_vol_v1`;
+      NOTES_KEY = `${prefix}_notes_v1`;
+      USER_KEY = `${prefix}_user_v1`;
+      GROUP_KEY = `${prefix}_group_v1`;
+
+      // Asegurar semillas iniciales si aún no hay grupo en localStorage
+      if (!localStorage.getItem(GROUP_KEY)) {
+        saveGroup(loadGroup(data.seedGroup));
+      }
+
+      // Hidratar cabecera/pie desde club.json (reutilizable para otros clubes)
+      document.title = club.title || document.title;
+      const titleEl = document.getElementById("clubTitle");
+      if (titleEl && club.titleHighlight && club.titleRest) {
+        titleEl.innerHTML = `<span>${escapeHtml(club.titleHighlight)}</span> ${escapeHtml(club.titleRest)}`;
+      } else if (titleEl && club.title) {
+        titleEl.textContent = club.title;
+      }
+      const subtitleEl = document.getElementById("clubSubtitle");
+      if (subtitleEl && club.subtitle) subtitleEl.textContent = club.subtitle;
+      const unitLabelEl = document.getElementById("unitLabel");
+      if (unitLabelEl) unitLabelEl.textContent = `${getUnitLabel()}:`;
+      const footerEl = document.getElementById("clubFooter");
+      if (footerEl && club.footerText) footerEl.textContent = club.footerText;
+
+      currentVol = Math.min(
+        getTotalVolumes(),
+        Math.max(1, Number(localStorage.getItem(STORAGE_KEY)) || Number(club.defaultVolume) || 1)
+      );
+
+      syncClient = window.ClubSync.createSyncClient(prefix);
+      const tokenFromHash = syncClient.consumeTokenFromHash();
+
+      initVolumeSelector();
+      bindGlobalEvents();
+      renderSyncBar();
+      renderGroupBar();
+      updateBanner();
+      renderContent();
+
+      if (tokenFromHash) {
+        showToast("Token cargado desde enlace y URL limpiada");
+      }
+      if (syncClient.getToken() && syncClient.getConfigStatus().ok) {
+        await syncNotesFromCloud(!tokenFromHash);
+      }
+    } catch (err) {
+      contentAreaEl.innerHTML = `<div class="empty">${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  boot();
+})();

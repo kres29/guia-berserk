@@ -1,0 +1,27 @@
+{
+  "bookId": "berserk-maximum",
+  "title": "MAXIMUM BERSERK · Guía y Notas",
+  "titleHighlight": "MAXIMUM",
+  "titleRest": "BERSERK · Guía y Notas",
+  "subtitle": "Sin spoilers · Tomos 1 al 21 (Panini)",
+  "footerText": "Guía no oficial de lectura creada por fans (sin afiliación con Kentaro Miura, Studio Gaga, Hakusensha ni Panini) · Datos editoriales en Markdown/JSON y notas en localStorage + Google Sheets.",
+  "unitLabel": "Tomo",
+  "unitPlural": "Tomos",
+  "totalVolumes": 21,
+  "storagePrefix": "berserk_maximum",
+  "defaultVolume": 5,
+  "defaultGroup": [
+    {
+      "name": "Adri",
+      "vol": 7
+    },
+    {
+      "name": "Pablo",
+      "vol": 5
+    },
+    {
+      "name": "Ángel",
+      "vol": 3
+    }
+  ]
+}

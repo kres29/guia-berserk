@@ -1,0 +1,17 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 20,
+  "title": "Vol. 20 (JP 39–40) — Elfhelm y el Corredor de los Sueños",
+  "summary": "El grupo de Guts desembarca finalmente en la mágica isla de los elfos, Elfhelm, gobernada por la reina Danan. Schierke y Farnese penetran en el Corredor de los Sueños para reconstruir la mente fragmentada de Casca y consiguen despertarla, aunque el trauma hacia Guts sigue latente.",
+  "moments": [
+    {
+      "title": "El despertar de Casca",
+      "desc": "Tras años y años de espera, Farnese y Schierke recomponen la mente de Casca en el Corredor de los Sueños."
+    }
+  ],
+  "charactersIntro": [
+    "Danan (Reina de Elfhelm)"
+  ],
+  "arcStarts": [],
+  "markdownFile": "content/volumes/20.md"
+}

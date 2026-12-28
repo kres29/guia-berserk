@@ -1,0 +1,15 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 17,
+  "title": "Vol. 17 (JP 33–34) — La caída de Ganishka y Fantasía",
+  "summary": "Ganishka se transforma en un coloso divino en Wyndham. Griffith lo enfrenta y, al desviar un golpe del Caballero de la Calavera, se desata un cataclismo que fusiona el mundo físico y el astral. Criaturas míticas inundan la tierra y nace la ciudad utópica de Falconia.",
+  "moments": [
+    {
+      "title": "La fusión de los mundos (Fantasía)",
+      "desc": "Las impresionantes páginas dobles de Kentaro Miura mostrando criaturas míticas emergiendo en el mundo real."
+    }
+  ],
+  "charactersIntro": [],
+  "arcStarts": [],
+  "markdownFile": "content/volumes/17.md"
+}

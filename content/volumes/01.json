@@ -1,0 +1,31 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 1,
+  "title": "Vol. 1 (JP 1–2) — El Espadachín Negro",
+  "summary": "Guts, un mercenario solitario armado con la colosal Matadragones y un brazo mecánico con cañón oculto, caza Apóstoles sin descanso. Tras rescatar al elfo Puck en una taberna, derrota al Barón de la Serpiente y llega a la ciudad gobernada por el Conde, donde se cruza con el médico mutilado Vargas y su misterioso Behelit.",
+  "moments": [
+    {
+      "title": "La primera aparición de la Matadragones",
+      "desc": "«Era demasiado grande para llamarla espada. Masiva, gruesa, pesada y demasiado tosca. De hecho, era un gran bloque de hierro»."
+    },
+    {
+      "title": "El encuentro con Puck y el Barón de la Serpiente",
+      "desc": "El contraste entre la crueldad del Espadachín Negro y la humanidad de Puck en su primera gran cacería."
+    },
+    {
+      "title": "El Behelit y la llegada a la ciudad del Conde",
+      "desc": "Aparece el misterioso colgante en forma de huevo y la historia sube de escala hacia un enemigo mucho más aterrador."
+    }
+  ],
+  "charactersIntro": [
+    "Guts",
+    "Puck",
+    "El Conde (Apóstol)",
+    "Vargas",
+    "La Mano de Dios"
+  ],
+  "arcStarts": [
+    "Arco del Espadachín Negro"
+  ],
+  "markdownFile": "content/volumes/01.md"
+}

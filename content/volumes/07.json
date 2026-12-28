@@ -1,0 +1,15 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 7,
+  "title": "Vol. 7 (JP 13–14) — El Eclipse (final) y La Matadragones",
+  "summary": "En el clímax del Eclipse, Griffith renace como Femto. Guts pierde su brazo izquierdo y su ojo derecho intentando salvar a Casca, pero ambos sobreviven gracias a la intervención del Caballero de la Calavera. Con la mente de Casca destrozada por el trauma, Guts deja a su cuidado a Rickert, Godo y Erica, toma la Matadragones y parte en su cacería.",
+  "moments": [
+    {
+      "title": "La supervivencia al Eclipse",
+      "desc": "Guts rompe su propia muñeca para intentar llegar hasta Griffith y Casca. El Caballero de la Calavera los rescata del abismo."
+    }
+  ],
+  "charactersIntro": [],
+  "arcStarts": [],
+  "markdownFile": "content/volumes/07.md"
+}

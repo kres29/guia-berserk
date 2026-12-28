@@ -1,0 +1,15 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 19,
+  "title": "Vol. 19 (JP 37–38) — Rickert en Falconia",
+  "summary": "Rickert, Erica y Luca llegan a la deslumbrante Falconia. Tras presenciar el verdadero rostro de los Apóstoles en el Pandemonium, Rickert se encuentra cara a cara con Griffith, le niega su lealtad con una bofetada inolvidable y huye de la ciudad aliado con Silat.",
+  "moments": [
+    {
+      "title": "La bofetada de Rickert en Falconia",
+      "desc": "Uno de los momentos más satisfactorios y valientes de toda la obra: Rickert se niega a agachar la cabeza ante Griffith."
+    }
+  ],
+  "charactersIntro": [],
+  "arcStarts": [],
+  "markdownFile": "content/volumes/19.md"
+}

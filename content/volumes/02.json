@@ -1,0 +1,30 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 2,
+  "title": "Vol. 2 (JP 3–4) — Los Guardianes del Deseo e infancia",
+  "summary": "Guts derrota al Conde y presencia por primera vez a la Mano de Dios (Void, Slan, Ubik y Conrad), dejando entrever su dolor interior ante la hija del Conde, Theresia. Después, la historia da un salto atrás al arco de la Edad de Oro: el nacimiento de Guts, su dura infancia bajo las órdenes de Gambino y su primer encuentro y duelo con Griffith.",
+  "moments": [
+    {
+      "title": "La invocación de la Mano de Dios y las lágrimas de Guts",
+      "desc": "El primer atisbo del horror cósmico de la obra y la famosa viñeta en la que la coraza de Guts se resquebraja ante el odio de Theresia."
+    },
+    {
+      "title": "El nacimiento y la infancia con Gambino",
+      "desc": "El salto al pasado muestra lo crudo y solitario que fue el origen de Guts entre mercenarios."
+    },
+    {
+      "title": "El primer duelo contra Griffith",
+      "desc": "El choque que cambia el destino de Guts y lo arrastra a la Banda del Halcón."
+    }
+  ],
+  "charactersIntro": [
+    "Griffith",
+    "Casca",
+    "Gambino",
+    "Theresia"
+  ],
+  "arcStarts": [
+    "Arco de la Edad de Oro (Infancia y Banda del Halcón)"
+  ],
+  "markdownFile": "content/volumes/02.md"
+}

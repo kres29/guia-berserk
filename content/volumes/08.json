@@ -1,0 +1,14 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 8,
+  "title": "Vol. 8 (JP 15–16) — Los Niños Perdidos",
+  "summary": "Guts llega a un pueblo acosado por supuestos elfos que secuestran niños. Descubre que detrás está Rosine, una niña convertida en Apóstol en el Valle Brumoso. A lo largo de un combate brutal, Puck y la joven Jill presencian hasta dónde llega la obsesión y la frialdad de Guts.",
+  "moments": [],
+  "charactersIntro": [
+    "Rosine"
+  ],
+  "arcStarts": [
+    "Arco de la Condena: Los Niños Perdidos"
+  ],
+  "markdownFile": "content/volumes/08.md"
+}

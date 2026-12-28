@@ -1,0 +1,594 @@
+[
+  {
+    "name": "Guts",
+    "aliases": "El Espadachín Negro · Cien-Hombres",
+    "faction": "Protagonista",
+    "introVol": 1,
+    "updates": [
+      {
+        "fromVol": 1,
+        "text": "Un mercenario solitario, tuerto y manco (con un brazo prótesis de hierro y cañón oculto), que blande una espada colosal y caza Apóstoles sin descanso."
+      },
+      {
+        "fromVol": 3,
+        "text": "En el flashback de la Edad de Oro, es un joven mercenario que pierde un duelo contra Griffith y se une a la Banda del Halcón, convirtiéndose en el líder de la vanguardia."
+      },
+      {
+        "fromVol": 4,
+        "text": "Tras ganar la batalla de Doldrey, decide abandonar la Banda del Halcón para encontrar su propio sueño y ser igual a Griffith. Vence a Griffith en el duelo en la nieve."
+      },
+      {
+        "fromVol": 6,
+        "text": "Regresa para rescatar a Griffith. Durante el Eclipse pierde su brazo izquierdo, su ojo derecho y recibe la Marca del Sacrificio."
+      },
+      {
+        "fromVol": 7,
+        "text": "Sobrevive gracias al Caballero de la Calavera. Junto a Godo y su nueva espada, la Matadragones, emprende su cacería contra los Apóstoles."
+      },
+      {
+        "fromVol": 11,
+        "text": "Al ver que no puede dejar sola a Casca ni vencer solo, acepta con recelo que otros compañeros viajen a su lado."
+      },
+      {
+        "fromVol": 13,
+        "text": "Recibe la Armadura Berserker: le otorga fuerza sobrehumana anulando el dolor, pero amenaza con destruir su cuerpo y su cordura."
+      },
+      {
+        "fromVol": 20,
+        "text": "Llega a la isla de los elfos (Elfhelm) con la esperanza de que Casca recupere la memoria."
+      }
+    ]
+  },
+  {
+    "name": "Puck",
+    "aliases": "Elfo · Hada del viento",
+    "faction": "Grupo de Guts",
+    "introVol": 1,
+    "updates": [
+      {
+        "fromVol": 1,
+        "text": "Un pequeño elfo curioso y compasivo que Guts salva en una taberna. Aporta humor, humanidad y polvo curativo en los momentos más oscuros."
+      },
+      {
+        "fromVol": 12,
+        "text": "Se convierte en el guía y cómplice inseparable de Isidro, al tiempo que equilibra el tono sombrío del grupo."
+      }
+    ]
+  },
+  {
+    "name": "Griffith",
+    "aliases": "El Halcón Blanco · Femto",
+    "faction": "Banda del Halcón / Mano de Dios",
+    "introVol": 2,
+    "updates": [
+      {
+        "fromVol": 2,
+        "text": "En el arco de la Edad de Oro, es el carismático líder de la Banda del Halcón. Ambiciona tener su propio reino a cualquier precio."
+      },
+      {
+        "fromVol": 4,
+        "text": "Héroe de guerra en Midland. La marcha de Guts lo desestabiliza emocionalmente y comete una imprudencia con la princesa Charlotte que lo lleva a las mazmorras."
+      },
+      {
+        "fromVol": 6,
+        "text": "Destrozado tras un año de tortura, activa el Behelit Carmesí e inicia el Eclipse, sacrificando a la Banda del Halcón para renacer como Femto, el quinto miembro de la Mano de Dios."
+      },
+      {
+        "fromVol": 11,
+        "text": "Tras ser encarnado en el mundo físico en Albion, regresa como el Halcón de Luz y funda una nueva Banda del Halcón."
+      },
+      {
+        "fromVol": 17,
+        "text": "Tras derrotar a Ganishka, fusiona el plano físico y el astral creando el reino utópico de Falconia."
+      }
+    ]
+  },
+  {
+    "name": "Casca",
+    "aliases": "Comandante de la Banda del Halcón",
+    "faction": "Banda del Halcón / Grupo de Guts",
+    "introVol": 2,
+    "updates": [
+      {
+        "fromVol": 2,
+        "text": "La guerrera más fiel y capaz de la Banda del Halcón. Al principio siente celos y resentimiento hacia Guts por la atención que Griffith le presta."
+      },
+      {
+        "fromVol": 4,
+        "text": "Supera sus diferencias con Guts y se convierte en su apoyo emocional; se enamoran cuando él regresa tras su ausencia."
+      },
+      {
+        "fromVol": 7,
+        "text": "Tras sobrevivir al Eclipse junto a Guts, el trauma le hace perder la razón y la memoria, quedando con una mentalidad infantil."
+      },
+      {
+        "fromVol": 12,
+        "text": "Viaja junto a Guts, protegida especialmente por Farnese, rumbo a la isla de los elfos."
+      },
+      {
+        "fromVol": 20,
+        "text": "Gracias al ritual de Farnese y Schierke en el Corredor de los Sueños, recupera su memoria y su mente, aunque el trauma al ver a Guts sigue latente."
+      }
+    ]
+  },
+  {
+    "name": "Caballero de la Calavera",
+    "aliases": "Skull Knight · El enemigo de la Mano de Dios",
+    "faction": "Misterioso / Aliado",
+    "introVol": 5,
+    "updates": [
+      {
+        "fromVol": 5,
+        "text": "Un enigmático guerrero esquelético a caballo que conoce los secretos de la causalidad y advierte a Guts del Eclipse."
+      },
+      {
+        "fromVol": 7,
+        "text": "Irrumpe en el Eclipse y logra salvar a Guts y Casca de la muerte."
+      },
+      {
+        "fromVol": 13,
+        "text": "Se revela su antiguo vínculo con la bruja Flora y con la Armadura Berserker, que él mismo llevó en el pasado."
+      },
+      {
+        "fromVol": 17,
+        "text": "Su ataque con la Espada de la Resonancia sobre Griffith es desviado y accidentalmente desencadena el gran cataclismo astral (Fantasía)."
+      }
+    ]
+  },
+  {
+    "name": "Nosferatu Zodd",
+    "aliases": "Zodd el Inmortal",
+    "faction": "Apóstol",
+    "introVol": 3,
+    "updates": [
+      {
+        "fromVol": 3,
+        "text": "Un temible Apóstol obsesionado con luchar contra los más fuertes. Perdona la vida a Guts y Griffith al ver el Behelit Carmesí."
+      },
+      {
+        "fromVol": 11,
+        "text": "Se convierte en el guardián y servidor más poderoso del Griffith encarnado."
+      },
+      {
+        "fromVol": 16,
+        "text": "Lucha brevemente junto a Guts para derrotar al emperador Ganishka antes de volver con Griffith."
+      }
+    ]
+  },
+  {
+    "name": "Rickert",
+    "aliases": "El herrero de la Banda",
+    "faction": "Banda del Halcón",
+    "introVol": 3,
+    "updates": [
+      {
+        "fromVol": 3,
+        "text": "El miembro más joven de la Banda del Halcón. Por suerte, se quedó atrás y no entró en el Eclipse."
+      },
+      {
+        "fromVol": 7,
+        "text": "Vive con el herrero Godo y cuida de Casca mientras Guts caza Apóstoles."
+      },
+      {
+        "fromVol": 19,
+        "text": "Ya convertido en un brillante joven herrero e inventor, visita Falconia y se enfrenta cara a cara con Griffith con una entereza inolvidable."
+      }
+    ]
+  },
+  {
+    "name": "Farnese de Vandimion",
+    "aliases": "Comandante de la Santa Cadena",
+    "faction": "Santa Cadena / Grupo de Guts",
+    "introVol": 9,
+    "updates": [
+      {
+        "fromVol": 9,
+        "text": "Noble orgullosa e insegura al mando de los Caballeros de la Santa Cadena. Obsesionada con cazar herejes y con capturar a Guts."
+      },
+      {
+        "fromVol": 11,
+        "text": "Tras presenciar los horrores de Albion, abandona su fanatismo y decide seguir a Guts para encontrar un propósito real."
+      },
+      {
+        "fromVol": 12,
+        "text": "Se convierte en la protectora personal de Casca y comienza a aprender magia como aprendiz de Schierke."
+      },
+      {
+        "fromVol": 20,
+        "text": "Entra en el Corredor de los Sueños junto a Schierke y logra recomponer la mente de Casca."
+      }
+    ]
+  },
+  {
+    "name": "Serpico",
+    "aliases": "El zorro",
+    "faction": "Santa Cadena / Grupo de Guts",
+    "introVol": 9,
+    "updates": [
+      {
+        "fromVol": 9,
+        "text": "Sirviente devoto y medio hermano secreto de Farnese. Parece apático, pero es un estratega y espadachín brillante."
+      },
+      {
+        "fromVol": 12,
+        "text": "Sigue a Farnese al grupo de Guts y recibe una capa y una espada encantadas por el espíritu del viento (Sílfides)."
+      }
+    ]
+  },
+  {
+    "name": "Isidro",
+    "aliases": "El futuro espadachín",
+    "faction": "Grupo de Guts",
+    "introVol": 9,
+    "updates": [
+      {
+        "fromVol": 9,
+        "text": "Un chico pícaro y huérfano que sueña con ser el mejor espadachín del mundo y se cuela siguiendo a Guts."
+      },
+      {
+        "fromVol": 12,
+        "text": "Recibe una daga de fuego y se convierte en el aprendiz informal de Guts y compañero de travesuras de Puck."
+      }
+    ]
+  },
+  {
+    "name": "Judeau",
+    "aliases": "El lanzador de cuchillos",
+    "faction": "Banda del Halcón",
+    "introVol": 3,
+    "updates": [
+      {
+        "fromVol": 3,
+        "text": "Un miembro tranquilo, perceptivo y muy querido de la Banda del Halcón. Experto con los cuchillos arrojadizos y siempre atento al ánimo de sus compañeros."
+      },
+      {
+        "fromVol": 6,
+        "text": "Durante el Eclipse protege a Casca con valentía hasta su último aliento."
+      }
+    ]
+  },
+  {
+    "name": "Pippin",
+    "aliases": "El gigante silencioso",
+    "faction": "Banda del Halcón",
+    "introVol": 3,
+    "updates": [
+      {
+        "fromVol": 3,
+        "text": "El miembro más fuerte y corpulento de la Banda del Halcón. De pocas palabras, leal y siempre en primera línea de batalla."
+      },
+      {
+        "fromVol": 6,
+        "text": "Lucha sin retroceder durante el Eclipse para ganar tiempo para Guts y Casca."
+      }
+    ]
+  },
+  {
+    "name": "Corkus",
+    "aliases": "El cínico de la Banda",
+    "faction": "Banda del Halcón",
+    "introVol": 3,
+    "updates": [
+      {
+        "fromVol": 3,
+        "text": "Antiguo bandido y miembro de la Banda del Halcón. Lenguaraz y celoso de Guts al principio, pero profundamente leal al sueño de Griffith."
+      },
+      {
+        "fromVol": 6,
+        "text": "Muere aterrado durante el Eclipse tras la traición de Griffith."
+      }
+    ]
+  },
+  {
+    "name": "Godo",
+    "aliases": "El viejo herrero",
+    "faction": "Aliado / Herrero",
+    "introVol": 5,
+    "updates": [
+      {
+        "fromVol": 5,
+        "text": "Herrero solitario que vive en las montañas junto a su hija adoptiva Erica. Forjó la legendaria Matadragones."
+      },
+      {
+        "fromVol": 7,
+        "text": "Acoge a Rickert y a Casca tras el Eclipse y entrega a Guts la Matadragones, además de reparar su equipo."
+      },
+      {
+        "fromVol": 9,
+        "text": "Da a Guts una dura lección sobre no abandonar lo que ama por la venganza antes de morir en paz."
+      }
+    ]
+  },
+  {
+    "name": "Erica",
+    "aliases": "Hija adoptiva de Godo",
+    "faction": "Aliado / Herrero",
+    "introVol": 5,
+    "updates": [
+      {
+        "fromVol": 5,
+        "text": "Una niña bondadosa que vive con Godo en las montañas y ayuda a cuidar de Casca junto a Rickert."
+      },
+      {
+        "fromVol": 19,
+        "text": "Acompaña a Rickert en su viaje a Falconia y en su huida posterior."
+      }
+    ]
+  },
+  {
+    "name": "Gambino",
+    "aliases": "Padre adoptivo de Guts",
+    "faction": "Mercenario (Pasado)",
+    "introVol": 2,
+    "updates": [
+      {
+        "fromVol": 2,
+        "text": "Líder mercenario que crió a Guts tras encontrarlo recién nacido bajo un árbol. Lo entrenó brutalmente y terminó culpándolo de la muerte de su pareja Shisu y de su propia invalidez."
+      }
+    ]
+  },
+  {
+    "name": "Princesa Charlotte",
+    "aliases": "Heredera de Midland",
+    "faction": "Reino de Midland",
+    "introVol": 3,
+    "updates": [
+      {
+        "fromVol": 3,
+        "text": "Hija única del rey de Midland. Ingenua y amable, queda profundamente enamorada de Griffith."
+      },
+      {
+        "fromVol": 4,
+        "text": "Su encuentro nocturno con Griffith tras la marcha de Guts desencadena la ira del rey y la caída en desgracia del Halcón."
+      },
+      {
+        "fromVol": 14,
+        "text": "Rescatada por el Griffith encarnado, se convierte en su prometida y legitima su ascenso al trono."
+      }
+    ]
+  },
+  {
+    "name": "El Conde (Apóstol)",
+    "aliases": "Señor de la ciudad",
+    "faction": "Apóstol",
+    "introVol": 1,
+    "updates": [
+      {
+        "fromVol": 1,
+        "text": "Un tirano obsesionado con cazar herejes que en realidad es un Apóstol con forma de babosa monstruosa. Es el primer gran enemigo al que se enfrenta Guts en la serie."
+      }
+    ]
+  },
+  {
+    "name": "Vargas",
+    "aliases": "El médico torturado",
+    "faction": "Ciudadano",
+    "introVol": 1,
+    "updates": [
+      {
+        "fromVol": 1,
+        "text": "Antiguo médico que fue mutilado por el Conde y busca venganza. Guarda el Behelit del Conde y lo entrega a Guts antes de morir."
+      }
+    ]
+  },
+  {
+    "name": "Theresia",
+    "aliases": "Hija del Conde",
+    "faction": "Ciudadano",
+    "introVol": 2,
+    "updates": [
+      {
+        "fromVol": 2,
+        "text": "La joven hija del Conde, a quien su padre mantuvo aislada y no se atrevió a sacrificar ante la Mano de Dios."
+      }
+    ]
+  },
+  {
+    "name": "Rosine",
+    "aliases": "La falsa elfa del Valle Brumoso",
+    "faction": "Apóstol",
+    "introVol": 8,
+    "updates": [
+      {
+        "fromVol": 8,
+        "text": "Una niña que sacrificó a sus padres para convertirse en un Apóstol con aspecto de polilla/elfa. Secuestra niños del pueblo para transformarlos en sus compañeros de juego."
+      }
+    ]
+  },
+  {
+    "name": "Padre Mozgus",
+    "aliases": "El Gran Inquisidor",
+    "faction": "Santa Sede",
+    "introVol": 9,
+    "updates": [
+      {
+        "fromVol": 9,
+        "text": "Fanático inquisidor de rostro pétreo y devoción extrema que llega a la Torre de la Condena para purgar la herejía mediante la tortura."
+      },
+      {
+        "fromVol": 10,
+        "text": "Es transformado en un pseudo-Apóstol angélico durante la ceremonia de encarnación en Albion y se enfrenta a Guts."
+      }
+    ]
+  },
+  {
+    "name": "Luca",
+    "aliases": "Líder del grupo de refugiadas",
+    "faction": "Aliada / Albion",
+    "introVol": 9,
+    "updates": [
+      {
+        "fromVol": 9,
+        "text": "Una mujer valiente, generosa y con gran sentido práctico que cuida de Casca en el campo de refugiados de Albion."
+      },
+      {
+        "fromVol": 19,
+        "text": "Vuelve a aparecer años después en Falconia, trabajando con sus compañeras y ayudando a Rickert."
+      }
+    ]
+  },
+  {
+    "name": "Caballero Huevo (El Apóstol Huevo)",
+    "aliases": "El Behelit del mundo perfecto",
+    "faction": "Apóstol",
+    "introVol": 10,
+    "updates": [
+      {
+        "fromVol": 10,
+        "text": "Un ser deforme y solitario que nació en la fosa común de Albion. Desea un mundo perfecto y sirve de recipiente para la encarnación física de Griffith."
+      }
+    ]
+  },
+  {
+    "name": "Flora",
+    "aliases": "La bruja del Árbol Espiritual",
+    "faction": "Magia / Aliada",
+    "introVol": 12,
+    "updates": [
+      {
+        "fromVol": 12,
+        "text": "Sabia bruja, maestra de Schierke y vieja amiga del Caballero de la Calavera. Entrega a Guts y su grupo talismanes y la Armadura Berserker."
+      },
+      {
+        "fromVol": 13,
+        "text": "Se sacrifica para proteger su mansión espiritual de los Apóstoles de Griffith, permitiendo escapar a Guts y Schierke."
+      }
+    ]
+  },
+  {
+    "name": "Grunbeld",
+    "aliases": "El Dragón de Fuego",
+    "faction": "Nueva Banda del Halcón",
+    "introVol": 12,
+    "updates": [
+      {
+        "fromVol": 12,
+        "text": "Colosal guerrero y Apóstol leal al nuevo Griffith. Usa un gran escudo con cañón y una forma de dragón cristalino."
+      },
+      {
+        "fromVol": 13,
+        "text": "Es el primer gran rival al que Guts se enfrenta vistiendo la Armadura Berserker."
+      }
+    ]
+  },
+  {
+    "name": "Locus",
+    "aliases": "El Caballero de la Luz de Luna",
+    "faction": "Nueva Banda del Halcón",
+    "introVol": 11,
+    "updates": [
+      {
+        "fromVol": 11,
+        "text": "Apóstol caballeresco y disciplinado que lidera a los lanceros de la nueva Banda del Halcón."
+      }
+    ]
+  },
+  {
+    "name": "Irvine",
+    "aliases": "El arquero silencioso",
+    "faction": "Nueva Banda del Halcón",
+    "introVol": 11,
+    "updates": [
+      {
+        "fromVol": 11,
+        "text": "Un Apóstol solitario y reservado de ojos ciegos que combate con un arco demoníaco de enorme precisión."
+      }
+    ]
+  },
+  {
+    "name": "Sonia",
+    "aliases": "La médium de Griffith",
+    "faction": "Nueva Banda del Halcón",
+    "introVol": 11,
+    "updates": [
+      {
+        "fromVol": 11,
+        "text": "Joven huérfana con poderes clarividentes que siente una devoción absoluta por Griffith y comprende incluso a los Apóstoles."
+      }
+    ]
+  },
+  {
+    "name": "Emperador Ganishka",
+    "aliases": "El Emperador de Kushan",
+    "faction": "Imperio Kushan",
+    "introVol": 14,
+    "updates": [
+      {
+        "fromVol": 14,
+        "text": "Apóstol rebelde que gobierna el Imperio Kushan mediante el terror y la magia negra. Es el único Apóstol que se niega a someterse a Griffith."
+      },
+      {
+        "fromVol": 17,
+        "text": "Se transforma en una colosal criatura divina (Shiva). Su derrota a manos de Griffith y el Caballero de la Calavera desata la fusión de los mundos."
+      }
+    ]
+  },
+  {
+    "name": "Silat",
+    "aliases": "Príncipe de los Bakiraka",
+    "faction": "Kushan / Exiliado",
+    "introVol": 5,
+    "updates": [
+      {
+        "fromVol": 5,
+        "text": "Maestro de artes marciales del clan Bakiraka que se enfrenta a Guts en el torneo y en la huida."
+      },
+      {
+        "fromVol": 19,
+        "text": "Se alía con Rickert tras ser testigo del verdadero rostro de los Apóstoles de Falconia."
+      }
+    ]
+  },
+  {
+    "name": "La Mano de Dios",
+    "aliases": "Void · Slan · Ubik · Conrad",
+    "faction": "Mano de Dios",
+    "introVol": 1,
+    "updates": [
+      {
+        "fromVol": 1,
+        "text": "Los cuatro seres trascendentales que sirven a la causalidad y presiden el sacrificio de los Behelit. Void es el portavoz cerebral; Slan, la dama de las entrañas; Ubik y Conrad, los manipuladores."
+      },
+      {
+        "fromVol": 6,
+        "text": "Presiden el Eclipse y transforman a Griffith en el quinto miembro, Femto."
+      },
+      {
+        "fromVol": 13,
+        "text": "Slan se manifiesta brevemente ante Guts en el Qliphoth y le deja una herida espiritual."
+      }
+    ]
+  },
+  {
+    "name": "Danan (Reina de Elfhelm)",
+    "aliases": "La Soberana de la Tormenta de Pétalos",
+    "faction": "Elfhelm",
+    "introVol": 20,
+    "updates": [
+      {
+        "fromVol": 20,
+        "text": "La sabia y amable gobernante de la isla de los elfos, vieja conocida del Caballero de la Calavera y de Flora. Hace posible el ritual para curar la mente de Casca."
+      }
+    ]
+  },
+  {
+    "name": "Schierke",
+    "aliases": "La pequeña bruja",
+    "faction": "Grupo de Guts",
+    "introVol": 12,
+    "updates": [
+      {
+        "fromVol": 12,
+        "text": "Joven discípula de la bruja Flora. Domina la magia espiritual y se une al grupo de Guts tras la caída del árbol sagrado."
+      },
+      {
+        "fromVol": 13,
+        "text": "Es la única capaz de entrar en la mente de Guts y devolverle la conciencia cuando la Armadura Berserker lo domina."
+      },
+      {
+        "fromVol": 20,
+        "text": "Guía a Farnese a través de la psique fragmentada de Casca en Elfhelm."
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 14,
+  "title": "Vol. 14 (JP 27–28) — El puerto de Vritannis y Ganishka",
+  "summary": "El grupo llega a la ciudad portuaria de Vritannis en busca de un barco hacia la isla de los elfos, Elfhelm. Allí se cruzan con los nobles de Vandimion (la familia de Farnese) y con las fuerzas del emperador Apóstol Ganishka de Kushan, que declara la guerra abierta a Midland y a Griffith.",
+  "moments": [],
+  "charactersIntro": [
+    "Emperador Ganishka"
+  ],
+  "arcStarts": [
+    "Guerra contra Ganishka y el nacimiento de Fantasía"
+  ],
+  "markdownFile": "content/volumes/14.md"
+}

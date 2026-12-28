@@ -1,0 +1,12 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 6,
+  "title": "Vol. 6 (JP 11–12) — El Eclipse (inicio)",
+  "summary": "Durante la huida de Wyndham, el grupo descubre el estado irreversible de Griffith. Al caer la desesperación sobre él, se activa el Behelit Carmesí y la Banda del Halcón es arrastrada a una dimensión infernal donde aparece la Mano de Dios. Griffith decide sacrificar a todos sus compañeros para alcanzar su sueño.",
+  "moments": [],
+  "charactersIntro": [],
+  "arcStarts": [
+    "El Eclipse"
+  ],
+  "markdownFile": "content/volumes/06.md"
+}

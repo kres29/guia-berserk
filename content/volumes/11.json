@@ -1,0 +1,19 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 11,
+  "title": "Vol. 11 (JP 21–22) — El renacer y la Colina de las Espadas",
+  "summary": "Guts se reencuentra con el Griffith encarnado en la Colina de las Espadas y choca con Nosferatu Zodd, ahora guardián del Halcón. Griffith forma una nueva Banda del Halcón (con Locus, Irvine, Sonia y otros) para combatir al Imperio Kushan. Farnese, Serpico e Isidro se unen oficialmente al viaje de Guts.",
+  "moments": [
+    {
+      "title": "La Colina de las Espadas",
+      "desc": "El tenso reencuentro entre Guts y el Griffith encarnado ante el cementerio de espadas creado por Rickert."
+    }
+  ],
+  "charactersIntro": [
+    "Locus",
+    "Irvine",
+    "Sonia"
+  ],
+  "arcStarts": [],
+  "markdownFile": "content/volumes/11.md"
+}

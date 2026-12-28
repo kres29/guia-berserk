@@ -1,0 +1,15 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 13,
+  "title": "Vol. 13 (JP 25–26) — Qliphoth y la Armadura Berserker",
+  "summary": "Guts desciende al plano oscuro de Qliphoth, donde se manifiesta brevemente Slan de la Mano de Dios y le deja una herida espiritual. Poco después, los Apóstoles de Griffith atacan la mansión de Flora; para defender a los suyos frente al dragón Grunbeld, Guts se pone por primera vez la Armadura Berserker.",
+  "moments": [
+    {
+      "title": "El despertar de la Armadura Berserker",
+      "desc": "Guts se pone por primera vez la armadura maldita y lucha contra Grunbeld ignorando los huesos rotos."
+    }
+  ],
+  "charactersIntro": [],
+  "arcStarts": [],
+  "markdownFile": "content/volumes/13.md"
+}

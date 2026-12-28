@@ -1,0 +1,28 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 5,
+  "title": "Vol. 5 (JP 9–10) — La caída y el rescate de Griffith",
+  "summary": "La marcha de Guts hunde emocionalmente a Griffith, quien comete un error fatal con la princesa Charlotte y es encerrado y torturado durante un año en las mazmorras. Guts conoce al herrero Godo, a Erica y al asesino Silat, y regresa con Casca y los supervivientes de la Banda para infiltrarse en la torre y rescatar a un Griffith destrozado.",
+  "moments": [
+    {
+      "title": "La toma de la fortaleza de Doldrey",
+      "desc": "El clímax militar de la Banda del Halcón: la estrategia de Griffith y la fuerza imparable de Guts contra Boscogn."
+    },
+    {
+      "title": "El duelo en la nieve",
+      "desc": "El silencio absoluto de un solo tajo que rompe el destino compartido entre Guts y Griffith."
+    },
+    {
+      "title": "La caída de Griffith en la torre",
+      "desc": "Un impulso fatal rompe la racha perfecta del Halcón y precipita el inicio del tramo más oscuro del arco."
+    }
+  ],
+  "charactersIntro": [
+    "Caballero de la Calavera",
+    "Godo",
+    "Erica",
+    "Silat"
+  ],
+  "arcStarts": [],
+  "markdownFile": "content/volumes/05.md"
+}

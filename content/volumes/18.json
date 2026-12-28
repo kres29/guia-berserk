@@ -1,0 +1,12 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 18,
+  "title": "Vol. 18 (JP 35–36) — El Dios del Mar",
+  "summary": "Durante la navegación hacia Elfhelm, el barco de Guts llega a una isla solitaria tomada por cultistas y tentáculos del colosal Dios del Mar. Guts entra en el interior de la criatura con la Armadura Berserker para destruir su corazón con ayuda de la joven Isma y Schierke.",
+  "moments": [],
+  "charactersIntro": [],
+  "arcStarts": [
+    "Arco de Fantasía: Travesía a Elfhelm"
+  ],
+  "markdownFile": "content/volumes/18.md"
+}

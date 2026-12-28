@@ -1,0 +1,30 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 3,
+  "title": "Vol. 3 (JP 5–6) — La Banda del Halcón",
+  "summary": "Derrotado por Griffith, Guts se une a la Banda del Halcón y entabla amistad con Casca, Judeau, Pippin, Corkus y Rickert. En el asedio a un castillo se topan con lo sobrenatural por primera vez: el Apóstol Nosferatu Zodd, quien les perdona la vida al ver el Behelit Carmesí de Griffith y profetiza una muerte inevitable para Guts.",
+  "moments": [
+    {
+      "title": "Guts, Casca y la vida en el campamento",
+      "desc": "Se consolida el vínculo con Judeau, Pippin, Corkus y el resto de la Banda; la historia empieza a respirar calidez y camaradería."
+    },
+    {
+      "title": "Guts contra Zodd el Inmortal",
+      "desc": "El primer choque de la Edad de Oro con lo sobrenatural. Guts y Griffith luchan espalda con espalda frente a un monstruo imparable."
+    },
+    {
+      "title": "La profecía de Zodd sobre el Behelit Carmesí",
+      "desc": "Al ver el colgante de Griffith, Zodd advierte a Guts de una muerte ineludible y marca la sombra que persigue a toda la saga."
+    }
+  ],
+  "charactersIntro": [
+    "Nosferatu Zodd",
+    "Rickert",
+    "Judeau",
+    "Pippin",
+    "Corkus",
+    "Princesa Charlotte"
+  ],
+  "arcStarts": [],
+  "markdownFile": "content/volumes/03.md"
+}

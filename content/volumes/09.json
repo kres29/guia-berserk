@@ -1,0 +1,18 @@
+{
+  "bookId": "berserk-maximum",
+  "volume": 9,
+  "title": "Vol. 9 (JP 17–18) — La Santa Cadena y la Torre de la Condena",
+  "summary": "Guts es capturado temporalmente por los Caballeros de la Santa Cadena, liderados por Farnese y su fiel sirviente Serpico. El joven pícaro Isidro empieza a seguirlo. Mientras tanto, Casca escapa y termina protegida por Luca en un campo de refugiados al pie de la Torre de la Condena, gobernada por el fanático inquisidor Mozgus.",
+  "moments": [],
+  "charactersIntro": [
+    "Farnese de Vandimion",
+    "Serpico",
+    "Isidro",
+    "Padre Mozgus",
+    "Luca"
+  ],
+  "arcStarts": [
+    "Arco de la Condena: La Torre de la Condena (Albion)"
+  ],
+  "markdownFile": "content/volumes/09.md"
+}
