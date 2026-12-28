@@ -25,6 +25,7 @@
   let syncBusy = false;
   let syncStatusMessage = "";
   let syncConnected = false;
+  let lastSyncAt = 0;
 
   const volSelectEl = document.getElementById("volSelect");
   const prevVolBtn = document.getElementById("prevVol");
@@ -199,6 +200,7 @@
         saveNotes(data.notes);
       }
       syncConnected = true;
+      lastSyncAt = Date.now();
       syncStatusMessage = `${loadNotes().length} notas`;
       if (!silent) showToast("Notas sincronizadas con Google Sheets");
       renderContent();
@@ -365,9 +367,9 @@
         return `
           <div class="reader-pill ${isMe ? "active-reader" : ""}" data-reader-name="${escapeHtml(r.name)}">
             <button type="button" class="reader-name" title="Ver guía hasta el ${escapeHtml(unit.toLowerCase())} de ${escapeHtml(r.name)}">${escapeHtml(r.name)}</button>
-            <button type="button" class="reader-step" data-delta="-1" aria-label="Bajar ${escapeHtml(unit.toLowerCase())}" ${isMe ? "" : "disabled"}>−</button>
+            ${isMe ? `<button type="button" class="reader-step" data-delta="-1" aria-label="Bajar ${escapeHtml(unit.toLowerCase())}">−</button>` : ""}
             <span class="reader-vol">${escapeHtml(unitShort)}${r.vol}</span>
-            <button type="button" class="reader-step" data-delta="1" aria-label="Subir ${escapeHtml(unit.toLowerCase())}" ${isMe ? "" : "disabled"}>+</button>
+            ${isMe ? `<button type="button" class="reader-step" data-delta="1" aria-label="Subir ${escapeHtml(unit.toLowerCase())}">+</button>` : ""}
           </div>
         `;
       }).join("")}
@@ -405,7 +407,7 @@
   function updateBanner() {
     const volObj = volumeMap[currentVol];
     const label = volObj ? volObj.title : `${getUnitLabel()} ${currentVol}`;
-    statusBannerEl.innerHTML = `Mostrando información sin spoilers hasta <strong>${escapeHtml(label)}</strong>.`;
+    statusBannerEl.innerHTML = `Sin spoilers hasta <strong>${escapeHtml(label)}</strong>`;
     prevVolBtn.disabled = syncBusy || currentVol <= 1;
     nextVolBtn.disabled = syncBusy || currentVol >= getTotalVolumes();
   }
@@ -773,13 +775,26 @@
 
   function renderContent() {
     const q = normalize(searchInputEl.value.trim());
-    if (currentTab === "characters") return renderCharacters(q);
-    if (currentTab === "summaries") return renderSummaries(q);
-    if (currentTab === "arcs") return renderArcs(q);
-    if (currentTab === "moments") return renderMoments(q);
-    if (currentTab === "notes") {
+    const tabLabels = {
+      characters: "Personajes",
+      summaries: "Resúmenes",
+      arcs: "Arcos",
+      moments: "Momentos",
+      notes: "Notas"
+    };
+
+    if (currentTab === "characters") renderCharacters(q);
+    else if (currentTab === "summaries") renderSummaries(q);
+    else if (currentTab === "arcs") renderArcs(q);
+    else if (currentTab === "moments") renderMoments(q);
+    else if (currentTab === "notes") {
       markVisibleNotesSeen();
-      return renderNotes(q);
+      renderNotes(q);
+    }
+
+    const heading = tabLabels[currentTab];
+    if (heading) {
+      contentAreaEl.insertAdjacentHTML("afterbegin", `<h2 class="section-heading">${escapeHtml(heading)}</h2>`);
     }
   }
 
@@ -826,6 +841,14 @@
     });
 
     searchInputEl.addEventListener("input", renderContent);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState !== "visible") return;
+      if (!syncClient || !syncClient.getConfigStatus().ok || !syncClient.getToken()) return;
+      if (Date.now() - lastSyncAt > 30000) {
+        syncNotesFromCloud(true);
+      }
+    });
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {

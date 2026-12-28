@@ -5,7 +5,7 @@ Guía de lectura sin spoilers y notas compartidas para el club de lectura de *Ma
 ## Ficha de estado
 
 - **Objetivo**: Guía sin spoilers por tomo con contenido editorial modular (JSON + Markdown) y notas ligeras sincronizadas con Google Sheets mediante `CLUB_TOKEN`.
-- **Estado actual**: `SPEC-04` (evolución acumulativa de personajes, bloque editorial Tomos 1–7, 4 personajes nuevos, Arcos con temas, Momentos agrupados por tomo y recorte limpio de 8 retratos originales) implementada, verificada y publicada en `main` el 2026-12-29 (`docs/specs/SPEC-04-calidad-editorial-tomos-1-7.md`).
+- **Estado actual**: `SPEC-05` (safe-area iOS, cabecera compacta móvil, título visible por pestaña y auto-sync al volver a primer plano) implementada, verificada y publicada en `main` el 2026-12-29 (`docs/specs/SPEC-05-safe-area-cabecera-movil.md`).
 - **Despliegue y puerto**: GitHub Pages (estático, sin backend propio ni puerto local fijo).
 - **Stack y datos**: HTML/CSS/JS vanilla sin build + PWA (`manifest.webmanifest`, iconos PNG) + `content/` (JSON y Markdown por tomo) + `assets/portraits/` + Google Apps Script (`apps-script/Code.gs`) + Google Sheets (`readers`, `notes_shared`, `notes_drafts`).
 - **Pendiente / Próximos pasos**: Generar en estilo blanco y negro de línea limpia los retratos de **Rey de Midland**, **Adon Coborlwitz**, **General Boscogn** y **Wyald** (actualmente muestran su inicial) y continuar enriqueciendo el bloque de Tomos 8+ conforme avance la lectura.
