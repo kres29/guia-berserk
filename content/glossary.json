@@ -1,0 +1,152 @@
+[
+  {
+    "term": "Behelit",
+    "category": "Artefacto",
+    "introVol": 1,
+    "updates": [
+      {
+        "fromVol": 1,
+        "text": "Un misterioso amuleto en forma de huevo con rasgos humanos descolocados. Se siente atraído por personas en situaciones extremas de desesperación."
+      },
+      {
+        "fromVol": 2,
+        "text": "Cuando su dueño cae en un abismo de dolor y se derrama sangre sobre él, sus rasgos se alinean y abre un portal hacia la dimensión de la Mano de Dios."
+      }
+    ]
+  },
+  {
+    "term": "Apóstol",
+    "category": "Ser",
+    "introVol": 1,
+    "updates": [
+      {
+        "fromVol": 1,
+        "text": "Un ser humano que pactó con la Mano de Dios sacrificando lo que más quería a cambio de poder demoníaco y una forma monstruosa."
+      },
+      {
+        "fromVol": 3,
+        "text": "En la Edad de Oro se presenta a Nosferatu Zodd como una leyenda temida en los campos de batalla antes de revelar la naturaleza exacta de los Apóstoles."
+      }
+    ]
+  },
+  {
+    "term": "La Matadragones",
+    "category": "Arma",
+    "introVol": 1,
+    "updates": [
+      {
+        "fromVol": 1,
+        "text": "La descomunal espada de Guts: más un bloque de hierro macizo que una hoja convencional, capaz de partir armaduras y monstruos de un tajo."
+      },
+      {
+        "fromVol": 7,
+        "text": "Forjada por el herrero Godo como una espada imposible de blandir por un humano corriente. Guts la empuña tras sobrevivir al Eclipse."
+      }
+    ]
+  },
+  {
+    "term": "Mano de Dios",
+    "category": "Entidad",
+    "introVol": 2,
+    "updates": [
+      {
+        "fromVol": 2,
+        "text": "Los cuatro seres trascendentales (Void, Slan, Ubik y Conrad) que presiden los sacrificios convocados por un Behelit."
+      },
+      {
+        "fromVol": 7,
+        "text": "Tras el Eclipse, Griffith renace como el quinto miembro de la Mano de Dios bajo el nombre de Femto."
+      }
+    ]
+  },
+  {
+    "term": "Causalidad",
+    "category": "Concepto",
+    "introVol": 2,
+    "updates": [
+      {
+        "fromVol": 2,
+        "text": "La corriente inevitable de causa y efecto que la Mano de Dios describe como un flujo que guía a los elegidos hacia su destino."
+      },
+      {
+        "fromVol": 6,
+        "text": "El regreso exacto del Behelit Carmesí a manos de Griffith en su peor momento refuerza la sensación de que el Eclipse estaba marcado desde mucho antes."
+      }
+    ]
+  },
+  {
+    "term": "Banda del Halcón",
+    "category": "Facción",
+    "introVol": 2,
+    "updates": [
+      {
+        "fromVol": 2,
+        "text": "Compañía mercenaria fundada y liderada por Griffith, famosa por acoger a bandidos, huérfanos y jóvenes sin futuro."
+      },
+      {
+        "fromVol": 4,
+        "text": "Asciende hasta convertirse en la fuerza militar más admirada de Midland durante la Guerra de los Cien Años."
+      },
+      {
+        "fromVol": 7,
+        "text": "Es sacrificada en el Eclipse. Guts y Casca sobreviven gracias al Caballero de la Calavera, y Rickert se salva al quedar en el campamento exterior."
+      }
+    ]
+  },
+  {
+    "term": "Behelit Carmesí",
+    "category": "Artefacto",
+    "introVol": 3,
+    "updates": [
+      {
+        "fromVol": 3,
+        "text": "El colgante rojo que lleva Griffith. Nosferatu Zodd lo reconoce como «el Huevo del Rey» y advierte a Guts de una muerte inevitable."
+      },
+      {
+        "fromVol": 6,
+        "text": "Un Behelit excepcional destinado a convocar el Eclipse y alumbrar a un nuevo miembro de la Mano de Dios."
+      }
+    ]
+  },
+  {
+    "term": "Guerra de los Cien Años",
+    "category": "Conflicto",
+    "introVol": 3,
+    "updates": [
+      {
+        "fromVol": 3,
+        "text": "El largo conflicto militar entre el reino de Midland y el Imperio de Tudor que sirve de escenario a la Edad de Oro."
+      },
+      {
+        "fromVol": 5,
+        "text": "Concluye con la victoria de Midland tras la toma de la fortaleza de Doldrey por parte de la Banda del Halcón."
+      }
+    ]
+  },
+  {
+    "term": "Eclipse",
+    "category": "Evento",
+    "introVol": 6,
+    "updates": [
+      {
+        "fromVol": 6,
+        "text": "La ceremonia de sacrificio invocada por el Behelit Carmesí bajo un sol oscurecido, donde el elegido ofrece a quienes ama para renacer como parte de la Mano de Dios."
+      },
+      {
+        "fromVol": 7,
+        "text": "Su desenlace quiebra la vida de Guts y Casca, marca sus cuerpos con la Marca del Sacrificio y da origen al Guts del Tomo 1."
+      }
+    ]
+  },
+  {
+    "term": "Marca del Sacrificio",
+    "category": "Maldición",
+    "introVol": 7,
+    "updates": [
+      {
+        "fromVol": 7,
+        "text": "El símbolo grabado en la carne de quienes fueron ofrecidos en un sacrificio. Sangra en presencia de seres malignos y atrae a espectros y monstruos cada noche."
+      }
+    ]
+  }
+]

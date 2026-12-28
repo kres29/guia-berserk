@@ -30,10 +30,11 @@
     }
 
     const total = Number(club.totalVolumes) || 0;
-    const [characters, arcs, portraits, seedGroup] = await Promise.all([
+    const [characters, arcs, portraits, glossary, seedGroup] = await Promise.all([
       fetchJson("content/characters.json", []),
       fetchJson("content/arcs.json", []),
       fetchJson("content/portraits.json", {}),
+      fetchJson("content/glossary.json", []),
       fetchJson("datos_grupo.json", { grupo: [], notas: [] })
     ]);
 
@@ -78,6 +79,7 @@
       characters,
       arcs,
       portraits,
+      glossary,
       volumes,
       seedGroup,
       loadVolumeMarkdown

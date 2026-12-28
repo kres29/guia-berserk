@@ -8,6 +8,7 @@
   let characters = [];
   let arcs = [];
   let portraits = {};
+  let glossary = [];
   let volumes = [];
   let volumeMap = {};
   let loadVolumeMarkdown = async () => "";
@@ -21,6 +22,7 @@
 
   let currentVol = 1;
   let currentTab = "characters";
+  let notesFilter = "all"; // "all" | "vol"
   let editingNoteId = null;
   let syncBusy = false;
   let syncStatusMessage = "";
@@ -406,10 +408,18 @@
 
   function updateBanner() {
     const volObj = volumeMap[currentVol];
+    const total = getTotalVolumes();
+    const pct = Math.round((currentVol / Math.max(1, total)) * 100);
     const label = volObj ? volObj.title : `${getUnitLabel()} ${currentVol}`;
-    statusBannerEl.innerHTML = `Sin spoilers hasta <strong>${escapeHtml(label)}</strong>`;
+    statusBannerEl.innerHTML = `
+      <div class="banner-top">
+        <span class="banner-text">Sin spoilers hasta <strong>${escapeHtml(label)}</strong></span>
+        <span class="banner-pct">${currentVol}/${total} · ${pct}%</span>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>
+    `;
     prevVolBtn.disabled = syncBusy || currentVol <= 1;
-    nextVolBtn.disabled = syncBusy || currentVol >= getTotalVolumes();
+    nextVolBtn.disabled = syncBusy || currentVol >= total;
   }
 
   function renderCharacters(q) {
@@ -480,7 +490,28 @@
       return;
     }
 
-    contentAreaEl.innerHTML = list.map(v => `
+    const timelineSteps = [
+      { minVol: 2, badge: "Pasado", label: "Infancia de Guts y unión a la Banda del Halcón (T2–T3)" },
+      { minVol: 4, badge: "Pasado", label: "Guerra de los Cien Años, Doldrey y caída del Halcón (T4–T5)" },
+      { minVol: 6, badge: "Pasado", label: "El Eclipse y nacimiento de Femto (T6–T7)" },
+      { minVol: 1, badge: "Presente", label: "El Espadachín Negro y el Conde (T1–T2)" },
+      { minVol: 8, badge: "Presente", label: "Los Niños Perdidos y la Torre de la Condena (T8–T11)" },
+      { minVol: 12, badge: "Presente", label: "El viaje con Schierke y la Armadura Berserker (T12–T13)" },
+      { minVol: 14, badge: "Presente", label: "Guerra Kushan, Fantasía y travesía a Elfhelm (T14–T21)" }
+    ].filter(s => currentVol >= s.minVol);
+
+    const timelineHtml = timelineSteps.length > 1
+      ? `
+        <details class="timeline-details">
+          <summary>Orden cronológico hasta ${escapeHtml(getUnitLabel())} ${currentVol}</summary>
+          <ol class="timeline-list">
+            ${timelineSteps.map(s => `<li><span class="timeline-tag">${escapeHtml(s.badge)}</span> ${escapeHtml(s.label)}</li>`).join("")}
+          </ol>
+        </details>
+      `
+      : "";
+
+    contentAreaEl.innerHTML = timelineHtml + list.map(v => `
       <article class="list-card">
         <div class="list-meta">${escapeHtml(getUnitLabel())} ${v.volume}</div>
         <h3>${escapeHtml(v.title)}</h3>
@@ -516,7 +547,7 @@
       return;
     }
 
-    contentAreaEl.innerHTML = list.map(a => {
+    const arcsHtml = list.map(a => {
       const rangeLabel = a.endVol && Number(a.endVol) <= currentVol && Number(a.endVol) > Number(a.vol)
         ? `${unit}s ${a.vol}–${a.endVol}`
         : `Inicio en ${unit} ${a.vol}`;
@@ -532,6 +563,37 @@
         </article>
       `;
     }).join("");
+
+    const visibleGlossary = glossary
+      .filter(g => Number(g.introVol) <= currentVol)
+      .map(g => {
+        const upds = (g.updates || []).filter(u => Number(u.fromVol) <= currentVol).sort((a, b) => Number(a.fromVol) - Number(b.fromVol));
+        const latest = upds.length ? upds[upds.length - 1] : null;
+        return latest ? { ...g, text: latest.text, allText: upds.map(u => u.text).join(" ") } : null;
+      })
+      .filter(Boolean)
+      .filter(g => !q || normalize(`${g.term} ${g.category} ${g.allText}`).includes(q));
+
+    const glossaryHtml = visibleGlossary.length
+      ? `
+        <details class="glossary-details" ${q ? "open" : ""}>
+          <summary>Glosario y lore hasta ${escapeHtml(unit)} ${currentVol} (${visibleGlossary.length} términos)</summary>
+          <div class="glossary-grid">
+            ${visibleGlossary.map(g => `
+              <article class="glossary-item">
+                <div class="glossary-head">
+                  <strong>${escapeHtml(g.term)}</strong>
+                  <span class="theme-chip">${escapeHtml(g.category || "Concepto")}</span>
+                </div>
+                <p>${escapeHtml(g.text)}</p>
+              </article>
+            `).join("")}
+          </div>
+        </details>
+      `
+      : "";
+
+    contentAreaEl.innerHTML = arcsHtml + glossaryHtml;
   }
 
   function renderMoments(q) {
@@ -616,6 +678,7 @@
 
     const filtered = notes
       .filter(n => {
+        if (notesFilter === "vol" && Number(n.volume) !== currentVol) return false;
         if (!q) return true;
         if (isNoteSpoilerLocked(n)) {
           return normalize(`${unit} ${n.spoilerUpTo} bloqueada ${n.user}`).includes(q);
@@ -623,6 +686,13 @@
         return normalize(`${n.user} ${n.title} ${n.ref} ${n.text} ${n.volume}`).includes(q);
       })
       .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+
+    const filterBarHtml = `
+      <div class="notes-filter-bar" role="group" aria-label="Filtrar notas">
+        <button type="button" class="filter-chip ${notesFilter === "all" ? "active" : ""}" data-notes-filter="all">Todas (${notes.length})</button>
+        <button type="button" class="filter-chip ${notesFilter === "vol" ? "active" : ""}" data-notes-filter="vol">Solo ${escapeHtml(unit)} ${currentVol}</button>
+      </div>
+    `;
 
     const listHtml = filtered.length
       ? filtered.map(n => {
@@ -656,7 +726,14 @@
         }).join("")
       : `<div class="empty">Aún no hay notas que coincidan. ¡Sé el primero en añadir una!</div>`;
 
-    contentAreaEl.innerHTML = formHtml + listHtml;
+    contentAreaEl.innerHTML = formHtml + filterBarHtml + listHtml;
+
+    contentAreaEl.querySelectorAll("[data-notes-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        notesFilter = btn.dataset.notesFilter;
+        renderContent();
+      });
+    });
 
     const noteVolEl = document.getElementById("noteVolume");
     const noteTitleEl = document.getElementById("noteTitle");
@@ -870,6 +947,7 @@
       characters = data.characters;
       arcs = data.arcs;
       portraits = data.portraits;
+      glossary = Array.isArray(data.glossary) ? data.glossary : [];
       volumes = data.volumes;
       loadVolumeMarkdown = data.loadVolumeMarkdown;
 
