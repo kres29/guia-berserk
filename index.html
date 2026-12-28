@@ -575,10 +575,14 @@
 
   <footer>Guía no oficial de lectura creada por fans (sin afiliación con Kentaro Miura, Studio Gaga, Hakusensha ni Panini) · Marcador y notas en <code>localStorage</code> + <code>datos_grupo.json</code>.</footer>
 
+  <script src="config.local.js" onerror="window.__BERSERK_CONFIG_MISSING__ = true;"></script>
   <script>
-    const SYNC_CONFIG = {
-      WEB_APP_URL: "https://script.google.com/macros/s/AKfycbx6f0kMpcyErYnuJI7jqegbGiEkZ_LqdrGjcRZX5m8Lj-PEiCxGTno4BZIrZF_Jj6PC/exec",
-      GOOGLE_CLIENT_ID: "232276503906-e6moanq9phftpf6lqoqofn7tmfpr2c3t.apps.googleusercontent.com"
+    const SYNC_CONFIG = Object.assign({
+      WEB_APP_URL: "",
+      GOOGLE_CLIENT_ID: ""
+    }, window.BERSERK_SYNC_CONFIG || {});
+      WEB_APP_URL: "PON_AQUI_LA_URL_DE_TU_WEB_APP_APPS_SCRIPT",
+      GOOGLE_CLIENT_ID: "PON_AQUI_TU_CLIENT_ID.apps.googleusercontent.com"
     };
 
     const STORAGE_KEY = "berserk_maximum_vol_v1";
@@ -1078,10 +1082,16 @@
         .replace(/"/g, "&quot;");
     }
 
+    function getSyncConfigStatus() {
+      const url = String(SYNC_CONFIG.WEB_APP_URL || "").trim();
+      const clientId = String(SYNC_CONFIG.GOOGLE_CLIENT_ID || "").trim();
+      const urlOk = url.startsWith("https://") && !url.includes("PON_AQUI");
+      const clientOk = clientId.endsWith(".apps.googleusercontent.com") && !clientId.includes("PON_AQUI");
+      return { ok: urlOk && clientOk, urlOk, clientOk, missingFile: Boolean(window.__BERSERK_CONFIG_MISSING__) };
+    }
+
     function isSyncConfigured() {
-      return SYNC_CONFIG.WEB_APP_URL.startsWith("https://") &&
-             !SYNC_CONFIG.WEB_APP_URL.includes("https://script.google.com/macros/s/AKfycbx6f0kMpcyErYnuJI7jqegbGiEkZ_LqdrGjcRZX5m8Lj-PEiCxGTno4BZIrZF_Jj6PC/exec") &&
-             !SYNC_CONFIG.GOOGLE_CLIENT_ID.includes("232276503906-e6moanq9phftpf6lqoqofn7tmfpr2c3t.apps.googleusercontent.com");
+      return getSyncConfigStatus().ok;
     }
 
     async function callSyncApi(payload) {
@@ -1200,8 +1210,12 @@
     }
 
     function renderSyncBar() {
-      if (!isSyncConfigured()) {
-        syncBarEl.innerHTML = `<span class="sync-status">Modo local: configura <strong>WEB_APP_URL</strong> y <strong>GOOGLE_CLIENT_ID</strong> para login y sync con Sheets.</span>`;
+      const cfg = getSyncConfigStatus();
+      if (!cfg.ok) {
+        const reason = cfg.missingFile
+          ? "No se encontró <strong>config.local.js</strong>."
+          : (!cfg.urlOk ? "Revisa <strong>WEB_APP_URL</strong> (debe empezar por https://)." : "Revisa <strong>GOOGLE_CLIENT_ID</strong>.");
+        syncBarEl.innerHTML = `<span class="sync-status">Modo local: ${reason}</span>`;
         return;
       }
       if (authUser) {
@@ -1863,32 +1877,6 @@
 
     if (idToken && isSyncConfigured()) {
       syncFromCloud(true);
-    }
-
-    function initGoogleIdentity(retries = 20) {
-      if (!isSyncConfigured()) return;
-      if (!window.google || !google.accounts || !google.accounts.id) {
-        if (retries > 0) setTimeout(() => initGoogleIdentity(retries - 1), 250);
-        return;
-      }
-      if (initGoogleIdentity._done) {
-        const btnContainer = document.getElementById("gsiBtnContainer");
-        if (btnContainer && !authUser && !btnContainer.childElementCount) {
-          google.accounts.id.renderButton(btnContainer, {
-            theme: "outline",
-            size: "medium",
-            text: "signin_with"
-          });
-        }
-        return;
-      }
-      google.accounts.id.initialize({
-        client_id: SYNC_CONFIG.GOOGLE_CLIENT_ID,
-        callback: handleGoogleCredential,
-        auto_select: false
-      });
-      initGoogleIdentity._done = true;
-      initGoogleIdentity(0);
     }
   </script>
 </body>
